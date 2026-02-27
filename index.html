@@ -1,0 +1,3736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GREEN BRIDGE </title>
+    <style>
+        /* Design System */
+        :root {
+            --color-white: rgba(255, 255, 255, 1);
+            --color-black: rgba(0, 0, 0, 1);
+            --color-cream-50: rgba(252, 252, 249, 1);
+            --color-cream-100: rgba(255, 255, 253, 1);
+            --color-gray-200: rgba(245, 245, 245, 1);
+            --color-gray-300: rgba(167, 169, 169, 1);
+            --color-gray-400: rgba(119, 124, 124, 1);
+            --color-slate-500: rgba(98, 108, 113, 1);
+            --color-brown-600: rgba(94, 82, 64, 1);
+            --color-charcoal-700: rgba(31, 33, 33, 1);
+            --color-charcoal-800: rgba(38, 40, 40, 1);
+            --color-slate-900: rgba(19, 52, 59, 1);
+            --color-teal-300: rgba(50, 184, 198, 1);
+            --color-teal-400: rgba(45, 166, 178, 1);
+            --color-teal-500: rgba(33, 128, 141, 1);
+            --color-teal-600: rgba(29, 116, 128, 1);
+            --color-teal-700: rgba(26, 104, 115, 1);
+            --color-red-400: rgba(255, 84, 89, 1);
+            --color-red-500: rgba(192, 21, 47, 1);
+            --color-orange-400: rgba(230, 129, 97, 1);
+            --color-orange-500: rgba(168, 75, 47, 1);
+            
+            --color-primary-green: #2d5016;
+            --color-accent-green: #8bc34a;
+            --color-bg-light: #f5f5f5;
+            
+            --color-background: var(--color-cream-50);
+            --color-surface: var(--color-cream-100);
+            --color-text: var(--color-slate-900);
+            --color-text-secondary: var(--color-slate-500);
+            --color-primary: var(--color-primary-green);
+            --color-accent: var(--color-accent-green);
+            --color-border: rgba(94, 82, 64, 0.2);
+            
+            --font-family-base: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --space-8: 8px;
+            --space-12: 12px;
+            --space-16: 16px;
+            --space-24: 24px;
+            --space-32: 32px;
+            --radius-base: 8px;
+            --radius-lg: 12px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-family-base);
+            background-color: var(--color-bg-light);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+        
+        /* Utility Classes */
+        .hidden {
+            display: none !important;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-16);
+        }
+        
+        /* Navigation */
+        .navbar {
+            background: var(--color-primary);
+            color: white;
+            padding: var(--space-16) 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navbar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-16);
+        }
+        
+        .navbar-brand {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: var(--space-8);
+        }
+        
+        .navbar-menu {
+            display: flex;
+            gap: var(--space-24);
+            align-items: center;
+            list-style: none;
+        }
+        
+        .navbar-menu a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .navbar-menu a:hover {
+            color: var(--color-accent);
+        }
+        
+        .navbar-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        /* Buttons */
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: var(--radius-base);
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+        
+        .btn-primary {
+            background: var(--color-primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #1f3a0f;
+        }
+        
+        .btn-accent {
+            background: var(--color-accent);
+            color: white;
+        }
+        
+        .btn-accent:hover {
+            background: #7ab03a;
+        }
+        
+        .btn-secondary {
+            background: #e0e0e0;
+            color: var(--color-text);
+        }
+        
+        .btn-secondary:hover {
+            background: #d0d0d0;
+        }
+        
+        .btn-danger {
+            background: var(--color-red-500);
+            color: white;
+        }
+        
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: var(--space-16);
+        }
+        
+        .hero p {
+            font-size: 20px;
+            margin-bottom: var(--space-32);
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: var(--space-16);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* About Us Section */
+        .about-us {
+            padding: 60px 0;
+            background: var(--color-bg-light);
+        }
+        
+        /* Features */
+        .features {
+            padding: 60px 0;
+            background: white;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-32);
+            margin-top: var(--space-32);
+        }
+        
+        .feature-card {
+            text-align: center;
+            padding: var(--space-24);
+        }
+        
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: var(--space-16);
+        }
+        
+        /* Auth Forms */
+        .auth-container {
+            min-height: calc(100vh - 200px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-32) 0;
+        }
+        
+        .auth-card {
+            background: white;
+            padding: var(--space-32);
+            border-radius: var(--radius-lg);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 450px;
+        }
+        
+        .auth-card h2 {
+            margin-bottom: var(--space-24);
+            color: var(--color-primary);
+        }
+        
+        .form-group {
+            margin-bottom: var(--space-16);
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: var(--space-8);
+            font-weight: 500;
+            color: var(--color-text);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-base);
+            font-size: 14px;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--color-primary);
+        }
+        
+        .error-message {
+            color: var(--color-red-500);
+            font-size: 12px;
+            margin-top: 4px;
+        }
+        
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: var(--space-12);
+            border-radius: var(--radius-base);
+            margin-bottom: var(--space-16);
+        }
+        
+        /* Dashboard Layout */
+        .dashboard {
+            display: flex;
+            min-height: calc(100vh - 60px);
+        }
+        
+        .sidebar {
+            width: 250px;
+            background: white;
+            border-right: 1px solid var(--color-border);
+            padding: var(--space-24);
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+            
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: var(--space-8);
+        }
+        
+        .sidebar-menu a {
+            display: block;
+            padding: var(--space-12);
+            color: var(--color-text);
+            text-decoration: none;
+            border-radius: var(--radius-base);
+            transition: background 0.3s;
+        }
+        
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: var(--color-bg-light);
+            color: var(--color-primary);
+        }
+        
+        .main-content {
+            flex: 1;
+            padding: var(--space-32);
+            overflow-y: auto;
+        }
+        
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--space-24);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: var(--space-24);
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-16);
+        }
+        
+        .card-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+        
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-16);
+            margin-bottom: var(--space-32);
+        }
+        
+        .stat-card {
+            background: white;
+            padding: var(--space-24);
+            border-radius: var(--radius-lg);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: var(--color-primary);
+            margin-bottom: var(--space-8);
+        }
+        
+        .stat-label {
+            color: var(--color-text-secondary);
+            font-size: 14px;
+        }
+        
+        /* Crop Grid */
+        .crop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: var(--space-24);
+        }
+        
+        .crop-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .crop-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        
+        .crop-image {
+            width: 100%;
+            height: 200px;
+            background: var(--color-bg-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 64px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .crop-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .wishlist-btn {
+            position: absolute;
+            top: var(--space-12);
+            right: var(--space-12);
+            background: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            font-size: 20px;
+        }
+        
+        .wishlist-btn.active {
+            color: var(--color-red-500);
+        }
+        
+        .crop-info {
+            padding: var(--space-16);
+        }
+        
+        .crop-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: var(--space-8);
+        }
+        
+        .crop-farmer {
+            color: var(--color-text-secondary);
+            font-size: 14px;
+            margin-bottom: var(--space-8);
+        }
+        
+        .crop-price {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--color-primary);
+            margin-bottom: var(--space-12);
+        }
+        
+        .crop-rating {
+            color: #ffc107;
+            margin-bottom: var(--space-12);
+        }
+        
+        .crop-actions {
+            display: flex;
+            gap: var(--space-8);
+        }
+        
+        /* Table */
+        .table-responsive {
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: var(--space-12);
+            text-align: left;
+            border-bottom: 1px solid var(--color-border);
+        }
+        
+        th {
+            background: var(--color-bg-light);
+            font-weight: 600;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: var(--space-32);
+            border-radius: var(--radius-lg);
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-24);
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--color-text-secondary);
+        }
+        
+        /* Cart */
+        .cart-item {
+            display: flex;
+            gap: var(--space-16);
+            padding: var(--space-16);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-base);
+            margin-bottom: var(--space-16);
+        }
+        
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            background: var(--color-bg-light);
+            border-radius: var(--radius-base);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+        }
+        
+        .cart-item-details {
+            flex: 1;
+        }
+        
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: var(--space-8);
+            margin-top: var(--space-8);
+        }
+        
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            border: 1px solid var(--color-border);
+            background: white;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .quantity-display {
+            min-width: 40px;
+            text-align: center;
+        }
+        
+        /* Progress Bar */
+        .progress-bar {
+            background: var(--color-bg-light);
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: var(--space-8);
+        }
+        
+        .progress-fill {
+            background: var(--color-accent);
+            height: 100%;
+            transition: width 0.3s;
+        }
+        
+        /* Order Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-bottom: var(--space-24);
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -28px;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--color-border);
+        }
+        
+        .timeline-item.completed::before {
+            background: var(--color-accent);
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: -20px;
+            top: 16px;
+            width: 2px;
+            height: 100%;
+            background: var(--color-border);
+        }
+        
+        .timeline-item:last-child::after {
+            display: none;
+        }
+        
+        /* Filters */
+        .filters {
+            display: flex;
+            gap: var(--space-16);
+            margin-bottom: var(--space-24);
+            flex-wrap: wrap;
+        }
+        
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        /* Rating Stars */
+        .stars {
+            color: #ffc107;
+        }
+        
+        .star-rating {
+            display: flex;
+            gap: 4px;
+        }
+        
+        .star-input {
+            font-size: 24px;
+            cursor: pointer;
+            color: #ddd;
+        }
+        
+        .star-input.active {
+            color: #ffc107;
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--color-primary);
+            color: white;
+            padding: var(--space-32) 0;
+            text-align: center;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar-menu {
+                display: none;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                right: 0;
+                background: var(--color-primary);
+                flex-direction: column;
+                padding: var(--space-16);
+            }
+            
+            .navbar-menu.active {
+                display: flex;
+            }
+            
+            .navbar-toggle {
+                display: block;
+            }
+            
+            .dashboard {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid var(--color-border);
+            }
+            
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .hero p {
+                font-size: 16px;
+            }
+        }
+        
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: var(--space-32);
+            color: var(--color-text-secondary);
+        }
+
+        .empty-state-icon {
+            font-size: 64px;
+            margin-bottom: var(--space-16);
+        }
+
+
+
+        /* Chat Styles */
+        .chat-container {
+            display: flex;
+            height: 600px;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+
+        .chat-sidebar {
+            width: 300px;
+            background: var(--color-bg-light);
+            border-right: 1px solid var(--color-border);
+            padding: var(--space-16);
+        }
+
+        .chat-sidebar h3 {
+            margin-bottom: var(--space-16);
+            color: var(--color-primary);
+        }
+
+        .chat-users-list {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .chat-user-item {
+            padding: var(--space-12);
+            border-radius: var(--radius-base);
+            margin-bottom: var(--space-8);
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .chat-user-item:hover,
+        .chat-user-item.active {
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .chat-user-name {
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+
+        .chat-user-role {
+            font-size: 12px;
+            color: var(--color-text-secondary);
+        }
+
+        .chat-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: var(--space-16);
+            overflow-y: auto;
+            background: white;
+        }
+
+        .chat-placeholder {
+            text-align: center;
+            color: var(--color-text-secondary);
+            padding-top: 100px;
+        }
+
+        .chat-message {
+            margin-bottom: var(--space-12);
+            padding: var(--space-12);
+            border-radius: var(--radius-base);
+            max-width: 70%;
+        }
+
+        .chat-message.sent {
+            background: var(--color-accent);
+            color: white;
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .chat-message.received {
+            background: var(--color-bg-light);
+            color: var(--color-text);
+        }
+
+        .chat-message-time {
+            font-size: 11px;
+            opacity: 0.7;
+            margin-top: 4px;
+        }
+
+        .chat-input-container {
+            display: flex;
+            padding: var(--space-16);
+            background: var(--color-bg-light);
+            border-top: 1px solid var(--color-border);
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: var(--space-12);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-base);
+            margin-right: var(--space-12);
+        }
+
+        .chat-send-btn {
+            padding: var(--space-12) var(--space-24);
+        }
+
+        /* Weather Forecast */
+        .weather-container {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            margin: 0 auto;
+        }
+
+        .weather-container h1 {
+            color: var(--color-primary);
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .input-section {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        #district-select {
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid var(--color-border);
+            flex-grow: 1;
+            cursor: pointer;
+            min-width: 150px;
+        }
+
+        .weather-container button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            background-color: var(--color-accent);
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        .weather-container button:hover {
+            background-color: #7ab03a;
+        }
+
+        .data-section {
+            padding: 20px;
+            border-top: 2px solid var(--color-border);
+            text-align: left;
+            min-height: 100px;
+        }
+
+        .weather-details p {
+            margin: 8px 0;
+            font-size: 1em;
+        }
+
+        .weather-details span {
+            font-weight: bold;
+            color: var(--color-red-500);
+        }
+
+        .humidity-span {
+            color: var(--color-teal-500);
+        }
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  background-color: #f9f9f9;
+  color: #222;
+}
+
+.about-section {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.about-section h2 {
+  font-size: 0.9rem;
+  color: #777;
+  letter-spacing: 3px;
+}
+
+.about-section h1 {
+  font-size: 2.5rem;
+  margin: 10px 0;
+  font-weight: 600;
+}
+
+.about-section p {
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 50px;
+}
+
+/* Animation for headings */
+@keyframes fadeinUp {
+  from { opacity: 0; transform: translateY(30px);}
+  to { opacity: 1; transform: translateY(0);}
+}
+.about-section h1, .about-section h2, .about-section p {
+  animation: fadeinUp 0.8s ease backwards;
+}
+.about-section h1 { animation-delay: 0.2s; }
+.about-section h2 { animation-delay: 0.1s; }
+.about-section p { animation-delay: 0.3s; }
+
+.team-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.team-card {
+  background-color: #ffffff;
+  width: 300px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s cubic-bezier(.38,1.15,.7,1), box-shadow 0.3s cubic-bezier(.38,1.15,.7,1);
+  position: relative;
+  transform: scale(0.97);
+}
+
+.team-card:hover {
+  transform: scale(1.04) translateY(-15px);
+  box-shadow: 0 16px 32px rgba(47,107,50,0.18);
+}
+
+.img-bg {
+  position: relative;
+  background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
+  height: 260px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  border-bottom: 1px solid #eee;
+}
+
+.img-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #2f6b3220;
+  border-radius: 0 0 50% 50%;
+}
+
+.img-bg img {
+  position: relative;
+  width: 180px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 10px;
+  z-index: 1;
+  transition: transform 0.4s cubic-bezier(.38,1.15,.7,1);
+}
+
+.team-card:hover .img-bg img {
+  transform: scale(1.08) rotate(-1deg);
+}
+
+.team-info {
+  padding: 20px;
+  text-align: left;
+}
+
+.team-info h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #2f6b32;
+  font-weight: 600;
+}
+
+.team-info span {
+  font-size: 0.9rem;
+  color: #777;
+}
+
+.team-info p {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: #444;
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .team-container {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+
+    </style>
+</head>
+<body>
+    
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-content">
+            <a href="#" class="navbar-brand" onclick="navigateTo('home'); return false;">🌱 GREEN BRIDGE</a>
+            <button class="navbar-toggle" onclick="toggleMobileMenu()">☰</button>
+            <ul class="navbar-menu" id="navbarMenu">
+                
+                <li id="navAbout" class="hidden"><a href="#" onclick="navigateTo('about'); return false;">About Us</a></li>
+                <li id="navBrowse" class="hidden"><a href="#" onclick="navigateTo('buyer-browse'); return false;">Browse</a></li>
+                <li id="navCart" class="hidden"><a href="#" onclick="navigateTo('buyer-cart'); return false;">Cart (<span id="cartCount">0</span>)</a></li>
+                <li id="navWishlist" class="hidden"><a href="#" onclick="navigateTo('buyer-wishlist'); return false;">Wishlist</a></li>
+                <li id="navCrops" class="hidden"><a href="#" onclick="navigateTo('farmer-crops'); return false;">My Crops</a></li>
+                <li id="navOrders" class="hidden"><a href="#" onclick="navigateTo('orders'); return false;">Orders</a></li>
+                <li id="navProfile" class="hidden"><a href="#" onclick="navigateTo('profile'); return false;">Profile</a></li>
+                <li id="navLogin"><a href="#" onclick="navigateTo('login'); return false;">Login</a></li>
+                <li id="navSignup"><a href="#" onclick="navigateTo('signup'); return false;">Sign Up</a></li>
+                <li id="navUser" class="hidden">
+                    <span id="userName"></span>
+                </li>
+                <li id="navLogout" class="hidden"><a href="#" onclick="logout(); return false;">Logout</a></li>
+                <li><button class="btn btn-sm btn-accent" onclick="toggleLanguage()"><span id="langBtn">ಕನ್ನಡ</span></button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="homePage" class="page">
+        <section class="hero">
+            <div class="container">
+                <h1 id="heroTitle">Welcome to GREEN BRIDGE</h1>
+                <p id="heroSubtitle">Connecting Farmers and Buyers for Fresh, Quality Produce</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="navigateTo('signup')">Sign Up</button>
+                    <button class="btn btn-accent" onclick="navigateTo('login')">Login</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="container">
+<h2 id="featuresTitle" style="text-align: center; color: var(--color-primary); margin-bottom: 16px;">Why Choose GREEN BRIDGE?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🌾</div>
+                        <h3 id="feature1Title">Direct from Farm</h3>
+                        <p id="feature1Desc">Get fresh produce directly from farmers</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💰</div>
+                        <h3 id="feature2Title">Best Prices</h3>
+                        <p id="feature2Desc">Fair prices for farmers and buyers</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🚚</div>
+                        <h3 id="feature3Title">Fast Delivery</h3>
+                        <p id="feature3Desc">Quick and reliable delivery service</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- About Us Page -->
+    <div id="aboutPage" class="page hidden">
+        <section class="about-section">
+    <h2>ABOUT</h2>
+    <h1>Green Bridge Team</h1>
+    <p>We connect farmers and buyers through technology — empowering agriculture, digitally.</p>
+
+    <div class="team-container">
+
+      <div class="team-card">
+        <div class="img-bg">
+          <img src="/source/dcs.jpg" alt="Deepak C S">
+        </div>
+        <div class="team-info">
+          <h3>DEEPAK C S</h3>
+          <span>Full stack web Developer</span>
+          <p>Full Stack Web Developer experienced in building scalable backend APIs, secure authentication systems, and responsive web applications using modern technologies.</p>
+        </div>
+      </div>
+
+      <div class="team-card">
+        <div class="img-bg">
+          <img src="/source/dds.jpg" alt="Deepak D S">
+        </div>
+        <div class="team-info">
+          <h3>DEEPAK D S</h3>
+          <span>Full stack web Developer</span>
+          <p>Full Stack Web Developer skilled in frontend and backend integration, creating efficient user interfaces and robust server-side logic for seamless data flow.</p>
+        </div>
+      </div>
+
+      <div class="team-card">
+        <div class="img-bg">
+          <img src="/source/hari.jpg" alt="HARI">
+        </div>
+        <div class="team-info">
+          <h3>K SHRI HARI</h3>
+          <span>Full stack web Developer</span>
+          <p>Full Stack Web Developer focused on implementing data-driven features, backend services, and machine learning integrations for intelligent web applications</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+    </div>
+
+    <!-- Signup Page -->
+    <div id="signupPage" class="page hidden">
+        <div class="auth-container">
+            <div class="auth-card">
+                <h2 id="signupTitle">Create Account</h2>
+                <div id="signupSuccess" class="success-message hidden">Account created successfully! Please check your email for OTP verification.</div>
+                <div id="otpSection" class="hidden">
+                    <div class="success-message">OTP sent to your email. Please enter it below to verify your account.</div>
+                    <form onsubmit="handleOtpVerification(event)">
+                        <div class="form-group">
+                            <label>Enter OTP</label>
+                            <input type="text" class="form-control" id="signupOtp" pattern="[0-9]{6}" maxlength="6" required placeholder="Enter 6-digit OTP">
+                        </div>
+                        <div id="otpError" class="error-message"></div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 16px;" id="verifyOtpBtn">Verify OTP</button>
+                        <button type="button" class="btn btn-secondary" style="width: 100%; margin-top: 8px;" onclick="resendOtp()">Resend OTP</button>
+                    </form>
+                </div>
+                <div id="signupFormSection">
+                    <form onsubmit="handleSignup(event)">
+                        <div class="form-group">
+                            <label id="signupNameLabel">Full Name</label>
+                            <input type="text" class="form-control" id="signupName" required>
+                        </div>
+                        <div class="form-group">
+                            <label id="signupEmailLabel">Email</label>
+                            <input type="email" class="form-control" id="signupEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label id="signupPasswordLabel">Password</label>
+                            <input type="password" class="form-control" id="signupPassword" required minlength="6">
+                        </div>
+                        <div class="form-group">
+                            <label id="signupRoleLabel">I am a</label>
+                            <select class="form-control" id="signupRole" required>
+                                <option value="">Select Role</option>
+                                <option value="farmer">Farmer</option>
+                                <option value="buyer">Buyer</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label id="signupMobileLabel">Mobile Number</label>
+                            <input type="tel" class="form-control" id="signupMobile" pattern="[0-9]{10}" required>
+                        </div>
+                        <div id="signupError" class="error-message"></div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 16px;" id="signupBtn">Sign Up</button>
+                    </form>
+                </div>
+                <p style="margin-top: 16px; text-align: center;" id="signupLink">
+                    Already have an account? <a href="#" onclick="navigateTo('login'); return false;">Login here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="loginPage" class="page hidden">
+        <div class="auth-container">
+            <div class="auth-card">
+                <h2 id="loginTitle">Login</h2>
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label id="loginEmailLabel">Email</label>
+                        <input type="email" class="form-control" id="loginEmail" value="greenbridge@gmail.com">
+                    </div>
+                    <div class="form-group">
+                        <label id="loginPasswordLabel">Password</label>
+                        <input type="password" class="form-control" id="loginPassword" value="gb123">
+                    </div>
+                    <div id="loginError" class="error-message"></div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 16px;" id="loginBtn">Login</button>
+                </form>
+                <p style="margin-top: 16px; text-align: center;" id="loginLink">
+                    Don't have an account? <a href="#" onclick="navigateTo('signup'); return false;">Sign up here</a>
+                </p>
+                
+            </div>
+        </div>
+    </div>
+
+    <!-- Farmer Dashboard -->
+    <div id="farmerDashboard" class="page hidden">
+        <div class="dashboard">
+            <aside class="sidebar">
+                <h3 style="margin-bottom: 24px; color: var(--color-primary);" id="farmerSidebarTitle">Farmer Dashboard</h3>
+                <ul class="sidebar-menu">
+                    <li><a href="#" onclick="showFarmerSection('analytics'); return false;" id="farmerMenuAnalytics">Analytics</a></li>
+                    <li><a href="#" onclick="showFarmerSection('crops'); return false;" id="farmerMenuCrops">My Crops</a></li>
+                    <li><a href="#" onclick="showFarmerSection('orders'); return false;" id="farmerMenuOrders">Orders</a></li>                 
+                    <li><a href="#" onclick="showFarmerSection('profile'); return false;" id="farmerMenuProfile">Profile</a></li>
+                    <li><a href="#" onclick="showFarmerSection('weather'); return false;" id="farmerMenuWeather">Weather Forecast</a></li>
+                </ul>
+            </aside>
+            <main class="main-content">
+                <!-- Analytics Section -->
+                <div id="farmerAnalytics" class="section">
+                    <h2 style="color: var(--color-primary); margin-bottom: 24px;" id="farmerAnalyticsTitle">Analytics Dashboard</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value" id="totalSales">0</div>
+                            <div class="stat-label">Total Sales</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="totalRevenue">₹0</div>
+                            <div class="stat-label">Total Revenue</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="mostSoldCrop">-</div>
+                            <div class="stat-label">Most Sold Crop</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="totalOrders">0</div>
+                            <div class="stat-label">Total Orders</div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3 class="card-title">Recent Orders</h3>
+                        <div class="table-responsive">
+                            <table id="recentOrdersTable">
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Buyer</th>
+                                        <th>Items</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td colspan="5" class="empty-state">No orders yet</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Crops Management Section -->
+                <div id="farmerCrops" class="section hidden">
+                    <div class="card-header">
+                        <h2 class="card-title" id="farmerCropsTitle">My Crops</h2>
+                        <button class="btn btn-primary" onclick="showAddCropModal()">+ Add New Crop</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table id="farmerCropsTable">
+                            <thead>
+                                <tr>
+                                    <th>Image</th>
+                                    <th>Name</th>
+                                    <th>Category</th>
+                                    <th>Price (₹/kg)</th>
+                                    <th>Quantity (kg)</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Farmer Orders Section -->
+                <div id="farmerOrders" class="section hidden">
+                    <h2 class="card-title" id="farmerOrdersTitle">Orders Received</h2>
+                    <div class="table-responsive">
+                        <table id="farmerOrdersTable">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Buyer</th>
+                                    <th>Items</th>
+                                    <th>Quantity</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Farmer Profile Section -->
+                <div id="farmerProfile" class="section hidden">
+                    <div class="card">
+                        <h2 class="card-title" id="farmerProfileTitle">Profile Management</h2>
+                        <div style="margin-bottom: 16px;">
+                            <strong>Profile Completion: <span id="farmerProfilePercent">0</span>%</strong>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="farmerProfileProgress" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                        <form onsubmit="updateFarmerProfile(event)">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" class="form-control" id="farmerName" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Date of Birth</label>
+                                <input type="date" class="form-control" id="farmerDob">
+                            </div>
+                            <div class="form-group">
+                                <label>Mobile Number</label>
+                                <input type="tel" class="form-control" id="farmerMobile" pattern="[0-9]{10}" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" class="form-control" id="farmerEmail" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Address</label>
+                                <input type="text" class="form-control" id="farmerAddress">
+                            </div>
+                            <div class="form-group">
+                                <label>Farm Location</label>
+                                <input type="text" class="form-control" id="farmerFarmLocation">
+                            </div>
+                            <div class="form-group">
+                                <label>Farm Description</label>
+                                <textarea class="form-control" id="farmerFarmDesc" rows="4"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Chat Section -->
+                <div id="farmerChat" class="section hidden">
+                    <div class="card">
+                        <h2 class="card-title">Chat</h2>
+                        <div class="chat-container">
+                            <div class="chat-sidebar">
+                                <h3>Contacts</h3>
+                                <div id="chatUsersList" class="chat-users-list">
+                                    <!-- Chat users will be loaded here -->
+                                </div>
+                            </div>
+                            <div class="chat-main">
+                                <div id="chatMessages" class="chat-messages">
+                                    <div class="chat-placeholder">Select a user to start chatting</div>
+                                </div>
+                                <div class="chat-input-container">
+                                    <input type="text" id="chatMessageInput" placeholder="Type your message..." class="chat-input">
+                                    <button onclick="sendMessage()" class="btn btn-primary chat-send-btn">Send</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Weather Forecast Section -->
+                <div id="farmerWeather" class="section hidden">
+                    <div class="card">
+                        <h2 class="card-title" id="farmerWeatherTitle">Weather Forecast</h2>
+                        <div class="weather-container">
+                            <h1>Karnataka Weather Forecast ☀️</h1>
+
+                            <div class="input-section">
+                                <label for="district-select">Select District:</label>
+                                <select id="district-select">
+                                    <option value="Bengaluru Urban">Bengaluru Urban</option>
+                                    <option value="Mysuru">Mysuru</option>
+                                    <option value="Mangaluru (Dakshina Kannada)">Mangaluru (Dakshina Kannada)</option>
+                                    <option value="Hubballi-Dharwad">Hubballi-Dharwad</option>
+                                    <option value="Kalaburagi">Kalaburagi</option>
+                                    <option value="Belagavi">Belagavi</option>
+                                    <option value="Shivamogga">Shivamogga</option>
+                                    <option value="Udupi">Udupi</option>
+                                    <option value="Hassan">Hassan</option>
+                                    <option value="Kodagu (Madikeri)">Kodagu (Madikeri)</option>
+                                    <option value="Tumakuru">Tumakuru</option>
+                                    <option value="Davanagere">Davanagere</option>
+                                    <option value="Ballari">Ballari</option>
+                                    <option value="Raichur">Raichur</option>
+                                    <option value="Vijayapura (Bijapur)">Vijayapura (Bijapur)</option>
+                                    <option value="Bidar">Bidar</option>
+                                    <option value="Chikkamagaluru">Chikkamagaluru</option>
+                                    <option value="Chitradurga">Chitradurga</option>
+                                    <option value="Kolar">Kolar</option>
+                                    <option value="Mandya">Mandya</option>
+                                    <option value="Ramanagara">Ramanagara</option>
+                                    <option value="Gokak (Belagavi District)">Gokak (Belagavi District)</option>
+                                    <option value="Karwar (Uttara Kannada)">Karwar (Uttara Kannada)</option>
+                                </select>
+                                <button onclick="getWeather()">Get Weather</button>
+                            </div>
+
+                            <div id="weather-data" class="data-section">
+                                <p>Select a district and click 'Get Weather' to see the forecast.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Buyer Dashboard -->
+    <div id="buyerDashboard" class="page hidden">
+        <div class="dashboard">
+            <aside class="sidebar">
+                <h3 style="margin-bottom: 24px; color: var(--color-primary);" id="buyerSidebarTitle">Buyer Dashboard</h3>
+                <ul class="sidebar-menu">
+                    <li><a href="#" onclick="showBuyerSection('browse'); return false;" id="buyerMenuBrowse">Browse Crops</a></li>
+                    <li><a href="#" onclick="showBuyerSection('cart'); return false;" id="buyerMenuCart">Shopping Cart (<span id="sidebarCartCount">0</span>)</a></li>
+                    <li><a href="#" onclick="showBuyerSection('wishlist'); return false;" id="buyerMenuWishlist">Wishlist</a></li>
+                    <li><a href="#" onclick="showBuyerSection('orders'); return false;" id="buyerMenuOrders">Order History</a></li>
+                    <li><a href="#" onclick="showBuyerSection('profile'); return false;" id="buyerMenuProfile">Profile</a></li>
+    
+                </ul>
+            </aside>
+            <main class="main-content">
+                <!-- Browse Crops Section -->
+                <div id="buyerBrowse" class="section">
+                    <h2 style="color: var(--color-primary); margin-bottom: 24px;" id="buyerBrowseTitle">Browse Fresh Crops</h2>
+
+                    <div class="filters">
+                        <div class="filter-group">
+                            <input type="text" class="form-control" id="searchCrop" placeholder="Search crops..." oninput="filterCrops()">
+                        </div>
+                        <div class="filter-group">
+                            <select class="form-control" id="filterCategory" onchange="filterCrops()">
+                                <option value="">All Categories</option>
+                                <option value="Vegetables">Vegetables</option>
+                                <option value="Fruits">Fruits</option>
+                                <option value="Grains">Grains</option>
+                                <option value="Spices">Spices</option>
+                                <option value="Organic">Organic</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <input type="text" class="form-control" id="filterLocation" placeholder="Location..." oninput="filterCrops()">
+                        </div>
+                    </div>
+
+                    <div class="crop-grid" id="cropGrid"></div>
+                </div>
+
+                <!-- Shopping Cart Section -->
+                <div id="buyerCart" class="section hidden">
+                    <h2 class="card-title" id="buyerCartTitle">Shopping Cart</h2>
+                    <div id="cartItems"></div>
+                    <div class="card" id="cartSummary" style="margin-top: 24px;">
+                        <h3 id="cartSummaryTitle">Cart Summary</h3>
+                        <div style="display: flex; justify-content: space-between; margin-top: 16px; font-size: 20px; font-weight: bold;">
+                            <span>Total:</span>
+                            <span id="cartTotal">₹0</span>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 16px;" onclick="showBuyerSection('checkout')">Proceed to Checkout</button>
+                    </div>
+                </div>
+
+                <!-- Wishlist Section -->
+                <div id="buyerWishlist" class="section hidden">
+                    <h2 class="card-title" id="buyerWishlistTitle">My Wishlist</h2>
+                    <div class="crop-grid" id="wishlistGrid"></div>
+                </div>
+
+                <!-- Checkout Section -->
+                <div id="buyerCheckout" class="section hidden">
+                    <h2 class="card-title" id="buyerCheckoutTitle">Checkout</h2>
+                    <div class="card">
+                        <h3 id="orderSummaryTitle">Order Summary</h3>
+                        <div id="checkoutItems"></div>
+                        <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--color-border);">
+                            <div style="display: flex; justify-content: space-between; font-size: 20px; font-weight: bold;">
+                                <span>Total Amount:</span>
+                                <span id="checkoutTotal">₹0</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3 id="deliveryAddressTitle">Delivery Address</h3>
+                        <div class="form-group">
+                            <label id="selectAddressLabel">Select Address</label>
+                            <select class="form-control" id="deliveryAddress">
+                                <option value="default">Use profile address</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label id="paymentMethodLabel">Payment Method</label>
+                            <select class="form-control">
+                                <option>Cash on Delivery</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%;" onclick="placeOrder()">Place Order</button>
+                    </div>
+                </div>
+
+                <!-- Order History Section -->
+                <div id="buyerOrders" class="section hidden">
+                    <h2 class="card-title" id="buyerOrdersTitle">Order History</h2>
+                    <div id="orderHistory"></div>
+                </div>
+
+                <!-- Chat Section -->
+                <div id="buyerChat" class="section hidden">
+                    <div class="card">
+                        <h2 class="card-title">Chat</h2>
+                        <div class="chat-container">
+                            <div class="chat-sidebar">
+                                <h3>Contacts</h3>
+                                <div id="chatUsersList" class="chat-users-list">
+                                    <!-- Chat users will be loaded here -->
+                                </div>
+                            </div>
+                            <div class="chat-main">
+                                <div id="chatMessages" class="chat-messages">
+                                    <div class="chat-placeholder">Select a user to start chatting</div>
+                                </div>
+                                <div class="chat-input-container">
+                                    <input type="text" id="chatMessageInput" placeholder="Type your message..." class="chat-input">
+                                    <button onclick="sendMessage()" class="btn btn-primary chat-send-btn">Send</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Buyer Profile Section -->
+                <div id="buyerProfile" class="section hidden">
+                    <div class="card">
+                        <h2 class="card-title" id="buyerProfileTitle">Profile Management</h2>
+                        <div style="margin-bottom: 16px;">
+                            <strong>Profile Completion: <span id="buyerProfilePercent">0</span>%</strong>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="buyerProfileProgress" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                        <form onsubmit="updateBuyerProfile(event)">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" class="form-control" id="buyerName" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Date of Birth</label>
+                                <input type="date" class="form-control" id="buyerDob">
+                            </div>
+                            <div class="form-group">
+                                <label>Mobile Number</label>
+                                <input type="tel" class="form-control" id="buyerMobile" pattern="[0-9]{10}" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" class="form-control" id="buyerEmail" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Address</label>
+                                <input type="text" class="form-control" id="buyerAddress">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Buyer Weather Forecast Section -->
+                <div id="buyerWeather" class="section hidden">
+                    <div class="card">
+                        <h2 class="card-title" id="buyerWeatherTitle">Weather Forecast</h2>
+                        <div class="weather-container">
+                            <h1>Karnataka Weather Forecast ☀️</h1>
+
+                            <div class="input-section">
+                                <label for="district-select">Select District:</label>
+                                <select id="district-select">
+                                    <option value="Bengaluru Urban">Bengaluru Urban</option>
+                                    <option value="Mysuru">Mysuru</option>
+                                    <option value="Mangaluru (Dakshina Kannada)">Mangaluru (Dakshina Kannada)</option>
+                                    <option value="Hubballi-Dharwad">Hubballi-Dharwad</option>
+                                    <option value="Kalaburagi">Kalaburagi</option>
+                                    <option value="Belagavi">Belagavi</option>
+                                    <option value="Shivamogga">Shivamogga</option>
+                                    <option value="Udupi">Udupi</option>
+                                    <option value="Hassan">Hassan</option>
+                                    <option value="Kodagu (Madikeri)">Kodagu (Madikeri)</option>
+                                    <option value="Tumakuru">Tumakuru</option>
+                                    <option value="Davanagere">Davanagere</option>
+                                    <option value="Ballari">Ballari</option>
+                                    <option value="Raichur">Raichur</option>
+                                    <option value="Vijayapura (Bijapur)">Vijayapura (Bijapur)</option>
+                                    <option value="Bidar">Bidar</option>
+                                    <option value="Chikkamagaluru">Chikkamagaluru</option>
+                                    <option value="Chitradurga">Chitradurga</option>
+                                    <option value="Kolar">Kolar</option>
+                                    <option value="Mandya">Mandya</option>
+                                    <option value="Ramanagara">Ramanagara</option>
+                                    <option value="Gokak (Belagavi District)">Gokak (Belagavi District)</option>
+                                    <option value="Karwar (Uttara Kannada)">Karwar (Uttara Kannada)</option>
+                                </select>
+                                <button onclick="getWeather()">Get Weather</button>
+                            </div>
+
+                            <div id="weather-data" class="data-section">
+                                <p>Select a district and click 'Get Weather' to see the forecast.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Crop Detail Modal -->
+    <div id="cropDetailModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="cropDetailName"></h2>
+                <button class="modal-close" onclick="closeCropDetail()">&times;</button>
+            </div>
+            <div id="cropDetailContent"></div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Crop Modal -->
+    <div id="cropFormModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="cropFormTitle">Add New Crop</h2>
+                <button class="modal-close" onclick="closeCropFormModal()">&times;</button>
+            </div>
+            <form onsubmit="saveCrop(event)">
+                <input type="hidden" id="editCropId">
+                <div class="form-group">
+                    <label>Crop Name</label>
+                    <input type="text" class="form-control" id="cropName" required>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select class="form-control" id="cropCategory" required>
+                        <option value="">Select Category</option>
+                        <option value="Vegetables">Vegetables</option>
+                        <option value="Fruits">Fruits</option>
+                        <option value="Grains">Grains</option>
+                        <option value="Spices">Spices</option>
+                        <option value="Organic">Organic</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Price (₹/kg)</label>
+                    <input type="number" class="form-control" id="cropPrice" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label>Quantity (kg)</label>
+                    <input type="number" class="form-control" id="cropQuantity" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea class="form-control" id="cropDescription" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Health Indicator</label>
+                    <input type="text" class="form-control" id="cropHealth" placeholder="e.g., Organic, Fresh">
+                </div>
+                <div class="form-group">
+                    <label>Crop Image</label>
+                    <input type="file" class="form-control" id="cropImage" accept="image/*">
+                    <small style="color: var(--color-text-secondary);">Supported formats: JPG, PNG, GIF. Max size: 5MB</small>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Save Crop</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Order Detail Modal -->
+    <div id="orderDetailModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="orderDetailTitle">Order Details</h2>
+                <button class="modal-close" onclick="closeOrderDetail()">&times;</button>
+            </div>
+            <div id="orderDetailContent"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p id="footerCopyright"> GREEN BRIDGE 🌱 </p>
+            <p id="footerTagline">Connecting Farmers &amp; Buyers for a Better Tomorrow</p>
+        </div>
+    </footer>
+
+    <script>
+        // API Base URL
+        const API_BASE = 'http://localhost:3000/api';
+
+        // Global state
+        let cart = [];
+        let wishlist = [];
+        let currentUser = null;
+        let currentLanguage = 'en';
+        let crops = [];
+        let orders = [];
+        let wishlistItems = [];
+
+        // Global chat variables
+        let socket = null;
+        let chatUsers = [];
+        let currentChatUser = null;
+        let chatMessages = [];
+
+        // API Helper functions
+        async function apiRequest(endpoint, options = {}) {
+            const token = localStorage.getItem('token');
+            const config = {
+                headers: {
+                    'Content-Type': 'application/json',
+                    ...(token && { 'Authorization': `Bearer ${token}` })
+                },
+                ...options
+            };
+
+            try {
+                const response = await fetch(`${API_BASE}${endpoint}`, config);
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || 'API request failed');
+                }
+
+                return data;
+            } catch (error) {
+                console.error('API Error:', error);
+                throw error;
+            }
+        }
+
+        // Load initial data
+        async function loadInitialData() {
+            try {
+                const cropsResponse = await fetch(`${API_BASE}/crops`);
+                crops = await cropsResponse.json();
+            } catch (error) {
+                console.error('Failed to load crops:', error);
+                crops = [];
+            }
+
+            // Load orders and wishlist if user is logged in
+            if (currentUser) {
+                try {
+                    const ordersResponse = await apiRequest('/orders');
+                    orders = ordersResponse;
+                } catch (error) {
+                    console.error('Failed to load orders:', error);
+                    orders = [];
+                }
+
+                if (currentUser.role === 'buyer') {
+                    try {
+                        const wishlistResponse = await apiRequest('/wishlist');
+                        wishlistItems = wishlistResponse;
+                        wishlist = wishlistItems.map(item => item);
+                    } catch (error) {
+                        console.error('Failed to load wishlist:', error);
+                        wishlistItems = [];
+                        wishlist = [];
+                    }
+                }
+            }
+        }
+
+        // Initialize app
+        window.onload = async function() {
+            // Check for existing token
+            const token = localStorage.getItem('token');
+            if (token) {
+                try {
+                    const response = await apiRequest('/auth/me');
+                    currentUser = response.user;
+
+                    updateNavigation();
+                    await loadInitialData();
+                    initializeSocket();
+
+                    if (currentUser.role === 'farmer') {
+                        navigateTo('farmer-dashboard');
+                    } else {
+                        navigateTo('buyer-dashboard');
+                    }
+                } catch (error) {
+                    localStorage.removeItem('token');
+                    navigateTo('home');
+                }
+            } else {
+                navigateTo('home');
+            }
+        };
+
+        // Navigation
+        function navigateTo(page) {
+            // Save current page to localStorage
+            localStorage.setItem('currentPage', page);
+
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+
+            // Show selected page
+            switch(page) {
+                case 'home':
+                    document.getElementById('homePage').classList.remove('hidden');
+                    break;
+                case 'about':
+                    document.getElementById('aboutPage').classList.remove('hidden');
+                    break;
+                case 'signup':
+                    document.getElementById('signupPage').classList.remove('hidden');
+                    break;
+                case 'login':
+                    document.getElementById('loginPage').classList.remove('hidden');
+                    break;
+                case 'farmer-dashboard':
+                    document.getElementById('farmerDashboard').classList.remove('hidden');
+                    const farmerSection = localStorage.getItem('currentFarmerSection') || 'analytics';
+                    showFarmerSection(farmerSection);
+                    break;
+                case 'buyer-dashboard':
+                    document.getElementById('buyerDashboard').classList.remove('hidden');
+                    const buyerSection = localStorage.getItem('currentBuyerSection') || 'browse';
+                    showBuyerSection(buyerSection);
+                    break;
+                case 'buyer-browse':
+                    document.getElementById('buyerDashboard').classList.remove('hidden');
+                    showBuyerSection('browse');
+                    break;
+                case 'buyer-cart':
+                    document.getElementById('buyerDashboard').classList.remove('hidden');
+                    showBuyerSection('cart');
+                    break;
+                case 'buyer-wishlist':
+                    document.getElementById('buyerDashboard').classList.remove('hidden');
+                    showBuyerSection('wishlist');
+                    break;
+                case 'farmer-crops':
+                    document.getElementById('farmerDashboard').classList.remove('hidden');
+                    showFarmerSection('crops');
+                    break;
+                case 'orders':
+                    if (currentUser.role === 'farmer') {
+                        document.getElementById('farmerDashboard').classList.remove('hidden');
+                        showFarmerSection('orders');
+                    } else {
+                        document.getElementById('buyerDashboard').classList.remove('hidden');
+                        showBuyerSection('orders');
+                    }
+                    break;
+                case 'profile':
+                    if (currentUser.role === 'farmer') {
+                        document.getElementById('farmerDashboard').classList.remove('hidden');
+                        showFarmerSection('profile');
+                    } else {
+                        document.getElementById('buyerDashboard').classList.remove('hidden');
+                        showBuyerSection('profile');
+                    }
+                    break;
+            }
+        }
+
+        // Authentication
+        async function handleSignup(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const role = document.getElementById('signupRole').value;
+            const mobile = document.getElementById('signupMobile').value;
+
+            try {
+                const response = await apiRequest('/auth/signup', {
+                    method: 'POST',
+                    body: JSON.stringify({ name, email, password, role, mobile })
+                });
+
+                // Hide signup form and show OTP section
+                document.getElementById('signupFormSection').classList.add('hidden');
+                document.getElementById('otpSection').classList.remove('hidden');
+                document.getElementById('signupError').textContent = '';
+                document.getElementById('signupSuccess').classList.remove('hidden');
+            } catch (error) {
+                document.getElementById('signupError').textContent = error.message;
+                document.getElementById('signupSuccess').classList.add('hidden');
+            }
+        }
+
+        async function handleOtpVerification(event) {
+            event.preventDefault();
+
+            const email = document.getElementById('signupEmail').value;
+            const otp = document.getElementById('signupOtp').value;
+
+            try {
+                const response = await apiRequest('/auth/verify-otp', {
+                    method: 'POST',
+                    body: JSON.stringify({ email, otp })
+                });
+
+                // Store token
+                localStorage.setItem('token', response.token);
+
+                // Fetch full user profile
+                const profileResponse = await apiRequest('/auth/me');
+                currentUser = profileResponse.user;
+
+                // Show success and redirect
+                document.getElementById('otpError').textContent = '';
+                document.getElementById('signupSuccess').textContent = 'Email verified successfully! Redirecting...';
+
+                setTimeout(() => {
+                    updateNavigation();
+                    if (currentUser.role === 'farmer') {
+                        navigateTo('farmer-dashboard');
+                    } else {
+                        navigateTo('buyer-dashboard');
+                    }
+                }, 1000);
+            } catch (error) {
+                document.getElementById('otpError').textContent = error.message;
+            }
+        }
+
+        async function resendOtp() {
+            const email = document.getElementById('signupEmail').value;
+
+            if (!email) {
+                alert('Email address is required to resend OTP');
+                return;
+            }
+
+            try {
+                const response = await apiRequest('/auth/resend-otp', {
+                    method: 'POST',
+                    body: JSON.stringify({ email })
+                });
+
+                alert(response.message);
+            } catch (error) {
+                alert('Failed to resend OTP: ' + error.message);
+            }
+        }
+
+        async function handleLogin(event) {
+            event.preventDefault();
+
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            try {
+                const response = await apiRequest('/auth/login', {
+                    method: 'POST',
+                    body: JSON.stringify({ email, password })
+                });
+
+                // Store token
+                localStorage.setItem('token', response.token);
+
+                // Fetch full user profile
+                const profileResponse = await apiRequest('/auth/me');
+                currentUser = profileResponse.user;
+
+                // Load user-specific data
+                await loadInitialData();
+
+                updateNavigation();
+
+                if (currentUser.role === 'farmer') {
+                    navigateTo('farmer-dashboard');
+                } else {
+                    navigateTo('buyer-dashboard');
+                }
+            } catch (error) {
+                document.getElementById('loginError').textContent = error.message;
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            cart = [];
+            wishlist = [];
+            wishlistItems = [];
+            if (socket) {
+                socket.disconnect();
+                socket = null;
+            }
+            localStorage.removeItem('token');
+            updateNavigation();
+            navigateTo('home');
+        }
+
+        // Socket.io functions
+        function initializeSocket() {
+            if (socket) {
+                socket.disconnect();
+            }
+
+            socket = io('http://localhost:3000');
+
+            socket.on('connect', () => {
+                console.log('Connected to server');
+                socket.emit('join', currentUser._id);
+            });
+
+            socket.on('receive_message', (message) => {
+                if (currentChatUser && currentChatUser._id === message.sender_id) {
+                    displayMessage(message, 'received');
+                }
+                // Update chat users list to show new message indicator
+                loadChatUsers();
+            });
+
+            socket.on('message_sent', (message) => {
+                displayMessage(message, 'sent');
+            });
+
+            socket.on('disconnect', () => {
+                console.log('Disconnected from server');
+            });
+        }
+
+        function updateNavigation() {
+            if (currentUser) {
+                // Hide login/signup and about us
+                document.getElementById('navLogin').classList.add('hidden');
+                document.getElementById('navSignup').classList.add('hidden');
+                document.getElementById('navAbout').classList.add('hidden');
+
+                // Show user info and logout
+                document.getElementById('navUser').classList.remove('hidden');
+                document.getElementById('navLogout').classList.remove('hidden');
+                document.getElementById('userName').textContent = currentUser.name;
+                document.getElementById('navProfile').classList.remove('hidden');
+                document.getElementById('navOrders').classList.remove('hidden');
+
+                if (currentUser.role === 'farmer') {
+                    document.getElementById('navCrops').classList.remove('hidden');
+                    document.getElementById('navBrowse').classList.add('hidden');
+                    document.getElementById('navCart').classList.add('hidden');
+                    document.getElementById('navWishlist').classList.add('hidden');
+                } else {
+                    document.getElementById('navBrowse').classList.remove('hidden');
+                    document.getElementById('navCart').classList.remove('hidden');
+                    document.getElementById('navWishlist').classList.remove('hidden');
+                    document.getElementById('navCrops').classList.add('hidden');
+                    updateCartCount();
+                }
+            } else {
+                // Show login/signup and about us
+                document.getElementById('navLogin').classList.remove('hidden');
+                document.getElementById('navSignup').classList.remove('hidden');
+                document.getElementById('navAbout').classList.remove('hidden');
+
+                // Hide user-specific items
+                document.getElementById('navUser').classList.add('hidden');
+                document.getElementById('navLogout').classList.add('hidden');
+                document.getElementById('navProfile').classList.add('hidden');
+                document.getElementById('navOrders').classList.add('hidden');
+                document.getElementById('navCrops').classList.add('hidden');
+                document.getElementById('navBrowse').classList.add('hidden');
+                document.getElementById('navCart').classList.add('hidden');
+                document.getElementById('navWishlist').classList.add('hidden');
+            }
+        }
+
+        // Farmer Dashboard
+        function showFarmerSection(section) {
+            // Save current section to localStorage
+            localStorage.setItem('currentFarmerSection', section);
+
+            // Hide all sections
+            document.querySelectorAll('#farmerDashboard .section').forEach(s => s.classList.add('hidden'));
+
+            // Show selected section
+            switch(section) {
+                case 'analytics':
+                    document.getElementById('farmerAnalytics').classList.remove('hidden');
+                    loadFarmerAnalytics();
+                    break;
+                case 'crops':
+                    document.getElementById('farmerCrops').classList.remove('hidden');
+                    loadFarmerCrops();
+                    break;
+                case 'orders':
+                    document.getElementById('farmerOrders').classList.remove('hidden');
+                    loadFarmerOrders();
+                    break;
+                case 'profile':
+                    document.getElementById('farmerProfile').classList.remove('hidden');
+                    loadFarmerProfile();
+                    break;
+                case 'weather':
+                    document.getElementById('farmerWeather').classList.remove('hidden');
+                    break;
+                case 'chat':
+                    document.getElementById('farmerChat').classList.remove('hidden');
+                    loadChatContacts();
+                    break;
+            }
+        }
+
+        // ⭐ STEP 1: PASTE YOUR OPENWEATHERMAP API KEY HERE ⭐
+        const API_KEY = '9f648c31447cafbb032dfc3d0b104cd2';
+
+        const BASE_URL = 'https://api.openweathermap.org/data/2.5/weather';
+
+        // Extensive list of Karnataka districts with approximate latitude and longitude
+        const DISTRICT_COORDS = {
+            'Bengaluru Urban': { lat: 12.9716, lon: 77.5946 },
+            'Mysuru': { lat: 12.2958, lon: 76.6394 },
+            'Mangaluru (Dakshina Kannada)': { lat: 12.9141, lon: 74.8560 },
+            'Hubballi-Dharwad': { lat: 15.3533, lon: 75.1294 },
+            'Kalaburagi': { lat: 17.3333, lon: 76.8333 },
+            'Belagavi': { lat: 15.8497, lon: 74.4977 },
+            'Shivamogga': { lat: 13.9299, lon: 75.5670 },
+            'Udupi': { lat: 13.3409, lon: 74.7421 },
+            'Hassan': { lat: 13.0066, lon: 76.1039 },
+            'Kodagu (Madikeri)': { lat: 12.4200, lon: 75.7300 },
+            'Tumakuru': { lat: 13.3364, lon: 77.1082 },
+            'Davanagere': { lat: 14.4650, lon: 75.9216 },
+            'Ballari': { lat: 15.1394, lon: 76.9214 },
+            'Raichur': { lat: 16.2069, lon: 77.3567 },
+            'Vijayapura (Bijapur)': { lat: 16.8300, lon: 75.7100 },
+            'Bidar': { lat: 17.9069, lon: 77.5188 },
+            'Chikkamagaluru': { lat: 13.3167, lon: 75.7833 },
+            'Chitradurga': { lat: 14.2300, lon: 76.4000 },
+            'Kolar': { lat: 13.1340, lon: 78.1332 },
+            'Mandya': { lat: 12.5200, lon: 76.9000 },
+            'Ramanagara': { lat: 12.7200, lon: 77.2700 },
+            'Gokak (Belagavi District)': { lat: 16.1667, lon: 74.8333 },
+            'Karwar (Uttara Kannada)': { lat: 14.8333, lon: 74.1333 }
+            // Note: You can add more districts/cities here (e.g., Bagalkote, Gadag, Haveri, Koppal, Yadgir)
+            // by finding their lat/lon coordinates.
+        };
+
+        /**
+         * Populates the district dropdown list on page load.
+         */
+        function populateDistrictDropdown() {
+            const selectElement = document.getElementById('district-select');
+            // Clear existing options
+            selectElement.innerHTML = '';
+
+            // Add new options from the DISTRICT_COORDS map
+            for (const district in DISTRICT_COORDS) {
+                const option = document.createElement('option');
+                option.value = district;
+                option.textContent = district;
+                selectElement.appendChild(option);
+            }
+        }
+
+
+        /**
+         * Main function to fetch weather data from the API.
+         */
+        async function getWeather() {
+            const districtSelect = document.getElementById('district-select');
+            const districtName = districtSelect.value;
+            const weatherDataElement = document.getElementById('weather-data');
+
+            // Check for API Key
+            if (API_KEY === 'YOUR_OPENWEATHERMAP_API_KEY_HERE') {
+                weatherDataElement.innerHTML = `
+                    <p class="error-message">
+                        🚨 Please replace 'YOUR_OPENWEATHERMAP_API_KEY_HERE' in **script.js**
+                        with your valid key to fetch live data.
+                    </p>`;
+                return;
+            }
+
+            const coords = DISTRICT_COORDS[districtName];
+
+            // Build the full API URL. 'units=metric' gives temperature in Celsius.
+            const url = `${BASE_URL}?lat=${coords.lat}&lon=${coords.lon}&appid=${API_KEY}&units=metric`;
+
+            // Show a loading message
+            weatherDataElement.innerHTML = `<p>Loading weather for **${districtName}**...</p>`;
+
+            try {
+                const response = await fetch(url);
+
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    console.error('API Error:', errorData);
+                    throw new Error(`Failed to fetch data (Status: ${response.status})`);
+                }
+
+                const data = await response.json();
+                displayWeather(districtName, data);
+
+            } catch (error) {
+                console.error('Network or API Error:', error);
+                weatherDataElement.innerHTML = `<p class="error-message">
+                    Failed to load weather data. Please check your internet connection and API key validity.
+                </p>`;
+            }
+        }
+
+        /**
+         * Updates the HTML element with the fetched weather details.
+         */
+        function displayWeather(district, data) {
+            const weatherDataElement = document.getElementById('weather-data');
+
+            // Extracting key information
+            const temperature = data.main.temp.toFixed(1); // Current Temperature (°C)
+            const humidity = data.main.humidity; // Humidity percentage
+            const description = data.weather[0].description;
+            const feelsLike = data.main.feels_like.toFixed(1);
+            const windSpeedKmH = (data.wind.speed * 3.6).toFixed(1); // Wind Speed (km/h)
+
+            // Function to capitalize the first letter of each word
+            const capitalize = (str) => str.split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+
+            weatherDataElement.innerHTML = `
+                <h2>Current Conditions in ${district}</h2>
+                <div class="weather-details">
+                    <p><strong>Conditions:</strong> ${capitalize(description)}</p>
+                    <p><strong>Temperature:</strong> <span class="temp-span">${temperature} &deg;C</span></p>
+                    <p><strong>Feels Like:</strong> <span class="temp-span">${feelsLike} &deg;C</span></p>
+                    <p><strong>Humidity:</strong> <span class="humidity-span">${humidity}%</span></p>
+                    <p><strong>Wind Speed:</strong> ${windSpeedKmH} km/h</p>
+                </div>
+            `;
+        }
+
+        // Chat functions
+        function displayMessage(message, type) {
+            const container = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `chat-message ${type}`;
+            const time = new Date(message.createdAt).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            messageDiv.innerHTML = `
+                <div>${message.message}</div>
+                <div class="chat-message-time">${time}</div>
+            `;
+            container.appendChild(messageDiv);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        async function loadChatUsers() {
+            try {
+                const users = await apiRequest('/chat');
+                const container = document.getElementById('chatUsersList');
+                container.innerHTML = '';
+                if (users.length === 0) {
+                    container.innerHTML = '<div class="empty-state">No chat history yet</div>';
+                    return;
+                }
+                users.forEach(user => {
+                    const userItem = document.createElement('div');
+                    userItem.className = 'chat-user-item';
+                    userItem.onclick = (event) => selectChatUser(user, event.currentTarget);
+                    userItem.innerHTML = `
+                        <div class="chat-user-name">${user.name}</div>
+                        <div class="chat-user-role">${user.role}</div>
+                    `;
+                    container.appendChild(userItem);
+                });
+            } catch (error) {
+                console.error('Failed to load chat users:', error);
+                document.getElementById('chatUsersList').innerHTML = '<div class="empty-state">Failed to load chat users</div>';
+            }
+        }
+
+        async function loadChatContacts() {
+            try {
+                const users = await apiRequest('/chat/contacts');
+                const container = document.getElementById('chatUsersList');
+                container.innerHTML = '';
+                users.forEach(user => {
+                    const userItem = document.createElement('div');
+                    userItem.className = 'chat-user-item';
+                    userItem.onclick = (event) => selectChatUser(user, event.currentTarget);
+                    userItem.innerHTML = `
+                        <div class="chat-user-name">${user.name}</div>
+                        <div class="chat-user-role">${user.role}</div>
+                    `;
+                    container.appendChild(userItem);
+                });
+            } catch (error) {
+                console.error('Failed to load chat contacts:', error);
+                document.getElementById('chatUsersList').innerHTML = '<div class="empty-state">Failed to load contacts</div>';
+            }
+        }
+
+        function selectChatUser(user, element) {
+            currentChatUser = user;
+            // Update UI to show selected user
+            document.querySelectorAll('.chat-user-item').forEach(item => item.classList.remove('active'));
+            element.classList.add('active');
+            // Enable chat input
+            const input = document.getElementById('chatMessageInput');
+            input.disabled = false;
+            input.placeholder = `Message ${user.name}...`;
+            // Load chat history
+            loadChatHistory(user._id);
+        }
+
+        async function loadChatHistory(userId) {
+            try {
+                const messages = await apiRequest(`/chat/${userId}`);
+                const container = document.getElementById('chatMessages');
+                container.innerHTML = '';
+                if (messages.length === 0) {
+                    container.innerHTML = '<div class="chat-placeholder">No messages yet. Start the conversation!</div>';
+                    return;
+                }
+                messages.forEach(message => {
+                    displayMessage(message, message.sender_id === currentUser._id ? 'sent' : 'received');
+                });
+            } catch (error) {
+                console.error('Failed to load chat history:', error);
+                document.getElementById('chatMessages').innerHTML = '<div class="chat-placeholder">Failed to load messages</div>';
+            }
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('chatMessageInput');
+            const message = input.value.trim();
+            if (!message || !currentChatUser) return;
+
+            try {
+                // Send via socket
+                socket.emit('private_message', {
+                    sender_id: currentUser._id,
+                    receiver_id: currentChatUser._id,
+                    message: message
+                });
+                input.value = '';
+            } catch (error) {
+                console.error('Failed to send message:', error);
+            }
+        }
+
+        // Initial setup: Call this function when the page is fully loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            populateDistrictDropdown();
+            // You can optionally call getWeather() here to load the first district's data automatically
+        });
+
+        async function loadFarmerAnalytics() {
+            try {
+                const farmerOrders = await apiRequest('/orders');
+
+                // The API already filters orders for farmers, so we can calculate metrics directly
+                let totalOrders = farmerOrders.length;
+                let totalRevenue = 0;
+                const cropSales = {};
+
+                farmerOrders.forEach(order => {
+                    // All items in these orders belong to the farmer
+                    const orderRevenue = order.items.reduce((sum, item) => sum + (item.quantity * item.price), 0);
+                    totalRevenue += orderRevenue;
+
+                    // Track crop sales
+                    order.items.forEach(item => {
+                        cropSales[item.crop_name] = (cropSales[item.crop_name] || 0) + item.quantity;
+                    });
+                });
+
+                const mostSold = Object.keys(cropSales).length > 0
+                    ? Object.keys(cropSales).reduce((a, b) => cropSales[a] > cropSales[b] ? a : b)
+                    : '-';
+
+                document.getElementById('totalSales').textContent = totalOrders;
+                document.getElementById('totalRevenue').textContent = '₹' + totalRevenue;
+                document.getElementById('mostSoldCrop').textContent = mostSold;
+                document.getElementById('totalOrders').textContent = totalOrders;
+
+                // Recent orders (API already returns them sorted by createdAt desc)
+                const recentOrders = farmerOrders.slice(0, 5);
+
+                const tbody = document.querySelector('#recentOrdersTable tbody');
+                tbody.innerHTML = '';
+
+                if (recentOrders.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" class="empty-state">No orders yet</td></tr>';
+                } else {
+                    recentOrders.forEach(order => {
+                        const itemsText = order.items.map(item => `${item.crop_name} (${item.quantity}kg)`).join(', ');
+                        const itemsTotal = order.items.reduce((sum, item) => sum + (item.quantity * item.price), 0);
+
+                        tbody.innerHTML += `
+                            <tr>
+                                <td>#${order._id}</td>
+                                <td>${order.buyer_name}</td>
+                                <td>${itemsText}</td>
+                                <td>₹${itemsTotal}</td>
+                                <td>${order.status}</td>
+                            </tr>
+                        `;
+                    });
+                }
+            } catch (error) {
+                console.error('Failed to load farmer analytics:', error);
+                document.getElementById('totalSales').textContent = '0';
+                document.getElementById('totalRevenue').textContent = '₹0';
+                document.getElementById('mostSoldCrop').textContent = '-';
+                document.getElementById('totalOrders').textContent = '0';
+                const tbody = document.querySelector('#recentOrdersTable tbody');
+                tbody.innerHTML = '<tr><td colspan="5" class="empty-state">Failed to load analytics</td></tr>';
+            }
+        }
+
+        async function loadFarmerCrops() {
+            try {
+                const farmerCrops = await apiRequest('/crops/my-crops');
+                const tbody = document.querySelector('#farmerCropsTable tbody');
+                tbody.innerHTML = '';
+
+                if (farmerCrops.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="7" class="empty-state">No crops added yet. Click "Add New Crop" to get started!</td></tr>';
+                } else {
+                    farmerCrops.forEach(crop => {
+                        tbody.innerHTML += `
+                            <tr>
+                                <td>
+                                    ${crop.image && crop.image !== '/uploads/default-crop.jpg' ?
+                                        `<img src="${crop.image}" alt="${crop.name}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 4px;" onerror="this.style.display='none';">` :
+                                        '<span style="font-size: 32px;">📷</span>'
+                                    }
+                                </td>
+                                <td>${crop.name}</td>
+                                <td>${crop.category}</td>
+                                <td>₹${crop.price}</td>
+                                <td>${crop.quantity} kg</td>
+                                <td>${crop.stock_status}</td>
+                                <td>
+                                    <button class="btn btn-sm btn-secondary" onclick="editCrop('${crop._id}')">Edit</button>
+                                    <button class="btn btn-sm btn-danger" onclick="deleteCrop('${crop._id}')">Delete</button>
+                                </td>
+                            </tr>
+                        `;
+                    });
+                }
+            } catch (error) {
+                console.error('Failed to load farmer crops:', error);
+                const tbody = document.querySelector('#farmerCropsTable tbody');
+                tbody.innerHTML = '<tr><td colspan="7" class="empty-state">Failed to load crops</td></tr>';
+            }
+        }
+
+        async function loadFarmerOrders() {
+            try {
+                const farmerOrders = await apiRequest('/orders');
+
+                // The API already filters orders for farmers
+                const tbody = document.querySelector('#farmerOrdersTable tbody');
+                tbody.innerHTML = '';
+
+                if (farmerOrders.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="7" class="empty-state">No orders received yet</td></tr>';
+                } else {
+                    farmerOrders.forEach(order => {
+                        const itemsText = order.items.map(item => `${item.crop_name} (${item.quantity}kg)`).join(', ');
+                        const totalQty = order.items.reduce((sum, item) => sum + item.quantity, 0);
+                        const itemsTotal = order.items.reduce((sum, item) => sum + (item.quantity * item.price), 0);
+
+                        tbody.innerHTML += `
+                            <tr>
+                                <td>#${order._id}</td>
+                                <td>${order.buyer_name}</td>
+                                <td>${itemsText}</td>
+                                <td>${totalQty} kg</td>
+                                <td>₹${itemsTotal}</td>
+                                <td>${order.status}</td>
+                                <td>
+                                    <select class="form-control" onchange="updateOrderStatus('${order._id}', this.value)">
+                                        <option value="Processing" ${order.status === 'Processing' ? 'selected' : ''}>Processing</option>
+                                        <option value="Shipped" ${order.status === 'Shipped' ? 'selected' : ''}>Shipped</option>
+                                        <option value="Out for Delivery" ${order.status === 'Out for Delivery' ? 'selected' : ''}>Out for Delivery</option>
+                                        <option value="Delivered" ${order.status === 'Delivered' ? 'selected' : ''}>Delivered</option>
+                                    </select>
+                                </td>
+                            </tr>
+                        `;
+                    });
+                }
+            } catch (error) {
+                console.error('Failed to load farmer orders:', error);
+                const tbody = document.querySelector('#farmerOrdersTable tbody');
+                tbody.innerHTML = '<tr><td colspan="7" class="empty-state">Failed to load orders</td></tr>';
+            }
+        }
+
+        function loadFarmerProfile() {
+            document.getElementById('farmerName').value = currentUser.name;
+            document.getElementById('farmerDob').value = currentUser.dob || '';
+            document.getElementById('farmerMobile').value = currentUser.mobile;
+            document.getElementById('farmerEmail').value = currentUser.email;
+            document.getElementById('farmerAddress').value = currentUser.address || '';
+            document.getElementById('farmerFarmLocation').value = currentUser.farm_location || '';
+            document.getElementById('farmerFarmDesc').value = currentUser.farm_description || '';
+            
+            document.getElementById('farmerProfilePercent').textContent = currentUser.profile_completion;
+            document.getElementById('farmerProfileProgress').style.width = currentUser.profile_completion + '%';
+        }
+
+        async function updateFarmerProfile(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('farmerName').value;
+            const dob = document.getElementById('farmerDob').value;
+            const mobile = document.getElementById('farmerMobile').value;
+            const address = document.getElementById('farmerAddress').value;
+            const farm_location = document.getElementById('farmerFarmLocation').value;
+            const farm_description = document.getElementById('farmerFarmDesc').value;
+
+            try {
+                const response = await apiRequest('/users/profile', {
+                    method: 'PUT',
+                    body: JSON.stringify({ name, dob, mobile, address, farm_location, farm_description })
+                });
+
+                currentUser = response.user;
+
+                // Calculate profile completion
+                let completion = 40; // Base for having account
+                if (currentUser.dob) completion += 10;
+                if (currentUser.mobile) completion += 10;
+                if (currentUser.address) completion += 15;
+                if (currentUser.farm_location) completion += 15;
+                if (currentUser.farm_description) completion += 10;
+                currentUser.profile_completion = completion;
+
+                document.getElementById('farmerProfilePercent').textContent = completion;
+                document.getElementById('farmerProfileProgress').style.width = completion + '%';
+
+                alert('Profile updated successfully!');
+            } catch (error) {
+                alert('Failed to update profile: ' + error.message);
+            }
+        }
+
+        function showAddCropModal() {
+            document.getElementById('cropFormTitle').textContent = 'Add New Crop';
+            document.getElementById('editCropId').value = '';
+            document.getElementById('cropName').value = '';
+            document.getElementById('cropCategory').value = '';
+            document.getElementById('cropPrice').value = '';
+            document.getElementById('cropQuantity').value = '';
+            document.getElementById('cropDescription').value = '';
+            document.getElementById('cropHealth').value = '';
+
+            // Clear file input and reset label
+            const imageInput = document.getElementById('cropImage');
+            imageInput.value = '';
+            const imageLabel = imageInput.previousElementSibling;
+            imageLabel.innerHTML = 'Crop Image';
+
+            document.getElementById('cropFormModal').classList.add('active');
+        }
+
+        async function editCrop(id) {
+            try {
+                const crop = await apiRequest(`/crops/${id}`);
+                if (!crop) return;
+
+                document.getElementById('cropFormTitle').textContent = 'Edit Crop';
+                document.getElementById('editCropId').value = crop._id;
+                document.getElementById('cropName').value = crop.name;
+                document.getElementById('cropCategory').value = crop.category;
+                document.getElementById('cropPrice').value = crop.price;
+                document.getElementById('cropQuantity').value = crop.quantity;
+                document.getElementById('cropDescription').value = crop.description;
+                document.getElementById('cropHealth').value = crop.health_indicator;
+
+                // Clear file input and show current image info
+                const imageInput = document.getElementById('cropImage');
+                imageInput.value = '';
+                if (crop.image && crop.image !== '/uploads/default-crop.jpg') {
+                    // Show current image info
+                    const imageLabel = imageInput.previousElementSibling;
+                    imageLabel.innerHTML = `Crop Image <small style="color: var(--color-text-secondary);">(Current: ${crop.image.split('/').pop()})</small>`;
+                } else {
+                    const imageLabel = imageInput.previousElementSibling;
+                    imageLabel.innerHTML = 'Crop Image';
+                }
+
+                document.getElementById('cropFormModal').classList.add('active');
+            } catch (error) {
+                alert('Failed to load crop details: ' + error.message);
+            }
+        }
+
+        async function deleteCrop(id) {
+            if (confirm('Are you sure you want to delete this crop?')) {
+                try {
+                    await apiRequest(`/crops/${id}`, {
+                        method: 'DELETE'
+                    });
+                    alert('Crop deleted successfully!');
+                    loadFarmerCrops();
+                } catch (error) {
+                    alert('Failed to delete crop: ' + error.message);
+                }
+            }
+        }
+
+        async function saveCrop(event) {
+            event.preventDefault();
+
+            const id = document.getElementById('editCropId').value;
+            const name = document.getElementById('cropName').value;
+            const category = document.getElementById('cropCategory').value;
+            const price = parseFloat(document.getElementById('cropPrice').value);
+            const quantity = parseFloat(document.getElementById('cropQuantity').value);
+            const description = document.getElementById('cropDescription').value;
+            const health = document.getElementById('cropHealth').value;
+            const imageFile = document.getElementById('cropImage').files[0];
+
+            try {
+                const formData = new FormData();
+                formData.append('name', name);
+                formData.append('category', category);
+                formData.append('price', price);
+                formData.append('quantity', quantity);
+                formData.append('description', description);
+                formData.append('health_indicator', health);
+
+                if (imageFile) {
+                    formData.append('image', imageFile);
+                }
+
+                const headers = {
+                    'Authorization': `Bearer ${localStorage.getItem('token')}`
+                };
+
+                if (id) {
+                    // Edit existing crop
+                    const response = await fetch(`${API_BASE}/crops/${id}`, {
+                        method: 'PUT',
+                        headers: headers,
+                        body: formData
+                    });
+
+                    if (!response.ok) {
+                        const errorData = await response.json();
+                        throw new Error(errorData.message || 'Failed to update crop');
+                    }
+
+                    alert('Crop updated successfully!');
+                } else {
+                    // Add new crop
+                    const response = await fetch(`${API_BASE}/crops`, {
+                        method: 'POST',
+                        headers: headers,
+                        body: formData
+                    });
+
+                    if (!response.ok) {
+                        const errorData = await response.json();
+                        throw new Error(errorData.message || 'Failed to add crop');
+                    }
+
+                    alert('Crop added successfully!');
+                }
+
+                closeCropFormModal();
+                loadFarmerCrops();
+            } catch (error) {
+                alert('Failed to save crop: ' + error.message);
+            }
+        }
+
+        function closeCropFormModal() {
+            document.getElementById('cropFormModal').classList.remove('active');
+        }
+
+        async function updateOrderStatus(orderId, newStatus) {
+            try {
+                await apiRequest(`/orders/${orderId}/status`, {
+                    method: 'PUT',
+                    body: JSON.stringify({ status: newStatus })
+                });
+                alert('Order status updated to: ' + newStatus);
+                loadFarmerOrders();
+            } catch (error) {
+                alert('Failed to update order status: ' + error.message);
+            }
+        }
+
+        // Buyer Dashboard
+        function showBuyerSection(section) {
+            // Save current section to localStorage
+            localStorage.setItem('currentBuyerSection', section);
+
+            // Hide all sections
+            document.querySelectorAll('#buyerDashboard .section').forEach(s => s.classList.add('hidden'));
+
+            // Show selected section
+            switch(section) {
+                case 'browse':
+                    document.getElementById('buyerBrowse').classList.remove('hidden');
+                    displayCrops();
+                    break;
+                case 'cart':
+                    document.getElementById('buyerCart').classList.remove('hidden');
+                    displayCart();
+                    break;
+                case 'wishlist':
+                    document.getElementById('buyerWishlist').classList.remove('hidden');
+                    displayWishlist();
+                    break;
+                case 'checkout':
+                    document.getElementById('buyerCheckout').classList.remove('hidden');
+                    displayCheckout();
+                    break;
+                case 'orders':
+                    document.getElementById('buyerOrders').classList.remove('hidden');
+                    displayOrderHistory();
+                    break;
+                case 'profile':
+                    document.getElementById('buyerProfile').classList.remove('hidden');
+                    loadBuyerProfile();
+                    break;
+                case 'weather':
+                    document.getElementById('buyerWeather').classList.remove('hidden');
+                    break;
+                case 'chat':
+                    document.getElementById('buyerChat').classList.remove('hidden');
+                    loadChatContacts();
+                    break;
+            }
+        }
+
+        function displayCrops() {
+            filterCrops();
+        }
+
+        async function filterCrops() {
+            const searchTerm = document.getElementById('searchCrop').value.toLowerCase();
+            const category = document.getElementById('filterCategory').value;
+            const location = document.getElementById('filterLocation').value.toLowerCase();
+
+            try {
+                const params = new URLSearchParams();
+                if (searchTerm) params.append('search', searchTerm);
+                if (category) params.append('category', category);
+                if (location) params.append('location', location);
+
+                const response = await fetch(`${API_BASE}/crops?${params}`);
+                const filteredCrops = await response.json();
+
+                // Update global crops array
+                crops = filteredCrops;
+
+                const grid = document.getElementById('cropGrid');
+                grid.innerHTML = '';
+
+                if (filteredCrops.length === 0) {
+                    grid.innerHTML = '<div class="empty-state"><div class="empty-state-icon">🔍</div><p>No crops found matching your filters</p></div>';
+                    return;
+                }
+
+                filteredCrops.forEach(crop => {
+                    const isInWishlist = wishlistItems.some(w => w._id === crop._id);
+                    const stars = '★'.repeat(Math.floor(crop.rating)) + '☆'.repeat(5 - Math.floor(crop.rating));
+
+                    const card = document.createElement('div');
+                    card.className = 'crop-card';
+                    card.innerHTML = `
+                        <div class="crop-image">
+                            ${crop.image && crop.image !== '/uploads/default-crop.jpg' ?
+                                `<img src="${crop.image}" alt="${crop.name}" onerror="this.style.display='none';">` :
+                                '<span style="font-size: 64px;">📷</span>'
+                            }
+                            <button class="wishlist-btn ${isInWishlist ? 'active' : ''}" onclick="toggleWishlist('${crop._id}')">
+                                ${isInWishlist ? '❤️' : '🤍'}
+                            </button>
+                        </div>
+                        <div class="crop-info">
+                            <div class="crop-name">${crop.name}</div>
+                            <div class="crop-farmer">👨‍🌾 ${crop.farmer_name}</div>
+                            <div class="crop-farmer">📍 ${crop.farm_location}</div>
+                            <div class="crop-price">₹${crop.price}/kg</div>
+                            <div class="crop-rating">${stars} (${crop.rating.toFixed(1)})</div>
+                            <div class="crop-actions">
+                                <button class="btn btn-primary btn-sm" onclick="addToCart('${crop._id}')" style="flex: 1;">Add to Cart</button>
+                                <button class="btn btn-secondary btn-sm" onclick="showCropDetail('${crop._id}')">View</button>
+                            </div>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+            } catch (error) {
+                console.error('Failed to filter crops:', error);
+                document.getElementById('cropGrid').innerHTML = '<div class="empty-state"><div class="empty-state-icon">❌</div><p>Failed to load crops</p></div>';
+            }
+        }
+
+        async function showCropDetail(cropId) {
+            try {
+                const response = await fetch(`${API_BASE}/crops/${cropId}`);
+                const crop = await response.json();
+
+                const stars = '★'.repeat(Math.floor(crop.rating)) + '☆'.repeat(5 - Math.floor(crop.rating));
+
+                let reviewsHtml = '';
+                if (crop.reviews && crop.reviews.length > 0) {
+                    crop.reviews.forEach(review => {
+                        const reviewStars = '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating);
+                        reviewsHtml += `
+                            <div style="padding: 12px; background: var(--color-bg-light); border-radius: 8px; margin-bottom: 8px;">
+                                <div style="font-weight: 600;">${review.buyer_name}</div>
+                                <div style="color: #ffc107;">${reviewStars}</div>
+                                <div style="color: var(--color-text-secondary);">${review.comment}</div>
+                            </div>
+                        `;
+                    });
+                } else {
+                    reviewsHtml = '<p style="color: var(--color-text-secondary);">No reviews yet</p>';
+                }
+
+                document.getElementById('cropDetailName').textContent = crop.name;
+                document.getElementById('cropDetailContent').innerHTML = `
+                    <div style="text-align: center; margin: 24px 0;">
+                        ${crop.image && crop.image !== '/uploads/default-crop.jpg' ?
+                            `<img src="${crop.image}" alt="${crop.name}" style="max-width: 300px; max-height: 300px; object-fit: cover; border-radius: 8px;" onerror="this.style.display='none';">` :
+                            '<div style="font-size: 120px;">📷</div>'
+                        }
+                    </div>
+                    <div style="margin-bottom: 16px;">
+                        <strong>Category:</strong> ${crop.category}
+                    </div>
+                    <div style="margin-bottom: 16px;">
+                        <strong>Farmer:</strong> ${crop.farmer_name}
+                    </div>
+                    <div style="margin-bottom: 16px;">
+                        <strong>Farm Location:</strong> ${crop.farm_location}
+                    </div>
+                    <div style="margin-bottom: 16px;">
+                        <strong>Price:</strong> ₹${crop.price}/kg
+                    </div>
+                    <div style="margin-bottom: 16px;">
+                        <strong>Available Quantity:</strong> ${crop.quantity} kg
+                    </div>
+                    <div style="margin-bottom: 16px;">
+                        <strong>Health Indicator:</strong> ${crop.health_indicator}
+                    </div>
+                    <div style="margin-bottom: 16px;">
+                        <strong>Stock Status:</strong> ${crop.stock_status}
+                    </div>
+                    <div style="margin-bottom: 16px;">
+                        <strong>Rating:</strong> <span style="color: #ffc107;">${stars} (${crop.rating.toFixed(1)})</span>
+                    </div>
+                    <div style="margin-bottom: 24px;">
+                        <strong>Description:</strong><br>
+                        ${crop.description}
+                    </div>
+                    <div style="margin-bottom: 24px;">
+                        <h3>Reviews</h3>
+                        ${reviewsHtml}
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                        <button class="btn btn-primary" onclick="addToCart('${crop._id}'); closeCropDetail();" style="flex: 1;">Add to Cart</button>
+                        <button class="btn btn-accent" onclick="toggleWishlist('${crop._id}'); closeCropDetail();" style="flex: 1;">Add to Wishlist</button>
+                    </div>
+                `;
+
+                document.getElementById('cropDetailModal').classList.add('active');
+            } catch (error) {
+                console.error('Failed to load crop details:', error);
+                alert('Failed to load crop details');
+            }
+        }
+
+        function closeCropDetail() {
+            document.getElementById('cropDetailModal').classList.remove('active');
+        }
+
+        function addToCart(cropId) {
+            const crop = crops.find(c => c._id === cropId);
+            if (!crop) return;
+
+            const existingItem = cart.find(item => item.crop_id === cropId);
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({
+                    crop_id: cropId,
+                    crop: crop,
+                    quantity: 1
+                });
+            }
+
+            updateCartCount();
+            alert(crop.name + ' added to cart!');
+        }
+
+        async function toggleWishlist(cropId) {
+            const crop = crops.find(c => c._id === cropId);
+            if (!crop) return;
+
+            const index = wishlist.findIndex(w => w._id === cropId);
+            try {
+                if (index > -1) {
+                    // Remove from wishlist
+                    await apiRequest(`/wishlist/${cropId}`, {
+                        method: 'DELETE'
+                    });
+                    wishlist.splice(index, 1);
+                    wishlistItems = wishlistItems.filter(item => item._id !== cropId);
+                    alert(crop.name + ' removed from wishlist');
+                } else {
+                    // Add to wishlist
+                    await apiRequest(`/wishlist/${cropId}`, {
+                        method: 'POST'
+                    });
+                    wishlist.push(crop);
+                    wishlistItems.push(crop);
+                    alert(crop.name + ' added to wishlist!');
+                }
+
+                displayCrops();
+                displayWishlist();
+            } catch (error) {
+                alert('Failed to update wishlist: ' + error.message);
+            }
+        }
+
+        function updateCartCount() {
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = count;
+            document.getElementById('sidebarCartCount').textContent = count;
+        }
+
+        function displayCart() {
+            const container = document.getElementById('cartItems');
+            container.innerHTML = '';
+            
+            if (cart.length === 0) {
+                container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">🛒</div><p>Your cart is empty</p></div>';
+                document.getElementById('cartSummary').style.display = 'none';
+                return;
+            }
+            
+            document.getElementById('cartSummary').style.display = 'block';
+            
+            // Group by farmer
+            const byFarmer = {};
+            cart.forEach(item => {
+                const farmerId = item.crop.farmer_id;
+                if (!byFarmer[farmerId]) {
+                    byFarmer[farmerId] = {
+                        farmer_name: item.crop.farmer_name,
+                        items: []
+                    };
+                }
+                byFarmer[farmerId].items.push(item);
+            });
+            
+            let total = 0;
+            
+            Object.keys(byFarmer).forEach(farmerId => {
+                const group = byFarmer[farmerId];
+                let farmerTotal = 0;
+                
+                container.innerHTML += `<h4 style="margin-top: 16px; color: var(--color-primary);">From: ${group.farmer_name}</h4>`;
+                
+                group.items.forEach(item => {
+                    const itemTotal = item.crop.price * item.quantity;
+                    farmerTotal += itemTotal;
+                    total += itemTotal;
+                    
+                    const cartItem = document.createElement('div');
+                    cartItem.className = 'cart-item';
+                    cartItem.innerHTML = `
+                        <div class="cart-item-image">
+                            ${item.crop.image && item.crop.image !== '/uploads/default-crop.jpg' ?
+                                `<img src="${item.crop.image}" alt="${item.crop.name}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 4px;" onerror="this.style.display='none';">` :
+                                '<span style="font-size: 32px;">📷</span>'
+                            }
+                        </div>
+                        <div class="cart-item-details">
+                            <div style="font-weight: 600; margin-bottom: 4px;">${item.crop.name}</div>
+                            <div style="color: var(--color-text-secondary); margin-bottom: 4px;">₹${item.crop.price}/kg</div>
+                            <div class="quantity-control">
+                                <button class="quantity-btn" onclick="updateCartQuantity('${item.crop_id}', -1)">-</button>
+                                <span class="quantity-display">${item.quantity} kg</span>
+                                <button class="quantity-btn" onclick="updateCartQuantity('${item.crop_id}', 1)">+</button>
+                            </div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="font-weight: 600; margin-bottom: 8px;">₹${itemTotal}</div>
+                            <button class="btn btn-sm btn-danger" onclick="removeFromCart('${item.crop_id}')">Remove</button>
+                        </div>
+                    `;
+                    container.appendChild(cartItem);
+                });
+                
+                container.innerHTML += `<div style="text-align: right; font-weight: 600; margin-top: 8px;">Subtotal: ₹${farmerTotal}</div>`;
+            });
+            
+            document.getElementById('cartTotal').textContent = '₹' + total;
+        }
+
+        function updateCartQuantity(cropId, change) {
+            const item = cart.find(i => i.crop_id === cropId);
+            if (!item) return;
+
+            const newQuantity = item.quantity + change;
+
+            // Check if new quantity exceeds available stock
+            if (newQuantity > item.crop.quantity) {
+                alert(`Cannot add more than ${item.crop.quantity} kg of ${item.crop.name}. Available stock: ${item.crop.quantity} kg`);
+                return;
+            }
+
+            item.quantity = newQuantity;
+            if (item.quantity <= 0) {
+                removeFromCart(cropId);
+            } else {
+                updateCartCount();
+                displayCart();
+            }
+        }
+
+        function removeFromCart(cropId) {
+            const index = cart.findIndex(i => i.crop_id === cropId);
+            if (index > -1) {
+                cart.splice(index, 1);
+                updateCartCount();
+                displayCart();
+            }
+        }
+
+        function displayWishlist() {
+            const grid = document.getElementById('wishlistGrid');
+            grid.innerHTML = '';
+
+            if (wishlistItems.length === 0) {
+                grid.innerHTML = '<div class="empty-state"><div class="empty-state-icon">❤️</div><p>Your wishlist is empty</p></div>';
+                return;
+            }
+
+            wishlistItems.forEach(crop => {
+                const stars = '★'.repeat(Math.floor(crop.rating)) + '☆'.repeat(5 - Math.floor(crop.rating));
+
+                const card = document.createElement('div');
+                card.className = 'crop-card';
+                card.innerHTML = `
+                    <div class="crop-image">
+                        ${crop.image && crop.image !== '/uploads/default-crop.jpg' ?
+                            `<img src="${crop.image}" alt="${crop.name}" onerror="this.style.display='none';">` :
+                            '<span style="font-size: 64px;">📷</span>'
+                        }
+                    </div>
+                    <div class="crop-info">
+                        <div class="crop-name">${crop.name}</div>
+                        <div class="crop-farmer">👨‍🌾 ${crop.farmer_name}</div>
+                        <div class="crop-price">₹${crop.price}/kg</div>
+                        <div class="crop-rating">${stars} (${crop.rating})</div>
+                        <div class="crop-actions">
+                            <button class="btn btn-primary btn-sm" onclick="addToCart('${crop._id}')" style="flex: 1;">Move to Cart</button>
+                            <button class="btn btn-danger btn-sm" onclick="toggleWishlist('${crop._id}')">Remove</button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function displayCheckout() {
+            const container = document.getElementById('checkoutItems');
+            container.innerHTML = '';
+            
+            let total = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.crop.price * item.quantity;
+                total += itemTotal;
+                
+                container.innerHTML += `
+                    <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--color-border);">
+                        <div>
+                            <strong>${item.crop.name}</strong><br>
+                            <span style="color: var(--color-text-secondary);">${item.quantity} kg × ₹${item.crop.price}</span>
+                        </div>
+                        <div style="font-weight: 600;">₹${itemTotal}</div>
+                    </div>
+                `;
+            });
+            
+            document.getElementById('checkoutTotal').textContent = '₹' + total;
+            
+            // Set delivery address
+            const select = document.getElementById('deliveryAddress');
+            select.innerHTML = `<option value="default">${currentUser.address || 'Please update your address in profile'}</option>`;
+        }
+
+        async function placeOrder() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+
+            if (!localStorage.getItem('token') || !currentUser) {
+                alert('Please login to place order');
+                navigateTo('login');
+                return;
+            }
+
+            try {
+                const orderData = {
+                    items: cart.map(item => ({
+                        crop_id: item.crop._id,
+                        quantity: item.quantity
+                    })),
+                    address: currentUser.address || ''
+                };
+
+                const newOrder = await apiRequest('/orders', {
+                    method: 'POST',
+                    body: JSON.stringify(orderData)
+                });
+
+                cart = [];
+                updateCartCount();
+
+                alert('Order placed successfully! Order ID: #' + newOrder._id);
+                showBuyerSection('orders');
+            } catch (error) {
+                alert('Failed to place order: ' + error.message);
+            }
+        }
+
+        async function displayOrderHistory() {
+            try {
+                const buyerOrders = await apiRequest('/orders');
+                const container = document.getElementById('orderHistory');
+                container.innerHTML = '';
+
+                if (buyerOrders.length === 0) {
+                    container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📦</div><p>No orders yet</p></div>';
+                    return;
+                }
+
+                buyerOrders.reverse().forEach(order => {
+                    const card = document.createElement('div');
+                    card.className = 'card';
+
+                    const itemsList = order.items.map(item => `${item.crop_name} (${item.quantity}kg)`).join(', ');
+
+                    // Group items by farmer for contact info
+                    const farmerContacts = {};
+                    order.items.forEach(item => {
+                        if (item.farmer_id) {
+                            farmerContacts[item.farmer_id.name] = item.farmer_id.mobile;
+                        }
+                    });
+
+                    const contactInfo = Object.keys(farmerContacts).length > 0
+                        ? Object.entries(farmerContacts).map(([name, mobile]) =>
+                            `<div style="margin-bottom: 8px;"><strong>${name}:</strong> 📞 ${mobile}</div>`
+                          ).join('')
+                        : '<div style="color: var(--color-text-secondary);">Contact info not available</div>';
+
+                    card.innerHTML = `
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 16px;">
+                            <div>
+                                <h3 style="color: var(--color-primary);">Order #${order._id}</h3>
+                                <div style="color: var(--color-text-secondary);">Placed on: ${new Date(order.createdAt).toLocaleDateString()}</div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="font-size: 20px; font-weight: 600; color: var(--color-primary);">₹${order.total}</div>
+                                <div style="color: var(--color-text-secondary);">${order.status}</div>
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 16px;">
+                            <strong>Items:</strong> ${itemsList}
+                        </div>
+                        <div style="margin-bottom: 16px;">
+                            <strong>Farmer Contact:</strong><br>
+                            ${contactInfo}
+                        </div>
+                        <div style="margin-bottom: 16px;">
+                            <strong>Delivery Address:</strong> ${order.address}
+                        </div>
+                        <button class="btn btn-secondary btn-sm" onclick="showOrderTracking('${order._id}')">Track Order</button>
+                        ${order.status === 'Delivered' ? `<button class="btn btn-accent btn-sm" onclick="showReviewForm('${order._id}')">Write Review</button>` : ''}
+                    `;
+
+                    container.appendChild(card);
+                });
+            } catch (error) {
+                console.error('Failed to load order history:', error);
+                const container = document.getElementById('orderHistory');
+                container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">❌</div><p>Failed to load orders</p></div>';
+            }
+        }
+
+        async function showOrderTracking(orderId) {
+            try {
+                const order = await apiRequest(`/orders/${orderId}`);
+                if (!order) return;
+
+                const statuses = ['Processing', 'Shipped', 'Out for Delivery', 'Delivered'];
+                const currentIndex = statuses.indexOf(order.status);
+
+                let timelineHtml = '<div class="timeline">';
+                statuses.forEach((status, index) => {
+                    const isCompleted = index <= currentIndex;
+                    timelineHtml += `
+                        <div class="timeline-item ${isCompleted ? 'completed' : ''}">
+                            <strong>${status}</strong>
+                            ${isCompleted ? '<div style="color: var(--color-text-secondary); font-size: 12px;">Completed</div>' : ''}
+                        </div>
+                    `;
+                });
+                timelineHtml += '</div>';
+
+                // Group items by farmer for contact info
+                const farmerContacts = {};
+                order.items.forEach(item => {
+                    if (item.farmer_id) {
+                        farmerContacts[item.farmer_id.name] = item.farmer_id.mobile;
+                    }
+                });
+
+                const contactInfo = Object.keys(farmerContacts).length > 0
+                    ? Object.entries(farmerContacts).map(([name, mobile]) =>
+                        `<div style="margin-bottom: 8px;"><strong>${name}:</strong> 📞 ${mobile}</div>`
+                      ).join('')
+                    : '<div style="color: var(--color-text-secondary);">Contact info not available</div>';
+
+                document.getElementById('orderDetailContent').innerHTML = `
+                    <h3 style="margin-bottom: 16px;">Order #${order._id}</h3>
+                    <div style="margin-bottom: 24px;">
+                        <strong>Current Status:</strong> ${order.status}
+                    </div>
+                    ${timelineHtml}
+                    <div style="margin-top: 24px;">
+                        <strong>Items:</strong>
+                        <ul>
+                            ${order.items.map(item => `<li>${item.crop_name} - ${item.quantity}kg × ₹${item.price} = ₹${item.quantity * item.price}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div style="margin-top: 16px;">
+                        <strong>Farmer Contact:</strong><br>
+                        ${contactInfo}
+                    </div>
+                    <div style="margin-top: 16px;">
+                        <strong>Total Amount:</strong> ₹${order.total}
+                    </div>
+                `;
+
+                document.getElementById('orderDetailModal').classList.add('active');
+            } catch (error) {
+                alert('Failed to load order details: ' + error.message);
+            }
+        }
+
+        function closeOrderDetail() {
+            document.getElementById('orderDetailModal').classList.remove('active');
+        }
+
+        function showReviewForm(orderId) {
+            // Create review modal
+            const modal = document.createElement('div');
+            modal.className = 'modal';
+            modal.id = 'reviewModal';
+            modal.innerHTML = `
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2>Write a Review</h2>
+                        <button class="modal-close" onclick="closeReviewModal()">&times;</button>
+                    </div>
+                    <form onsubmit="submitReview(event, '${orderId}')">
+                        <div id="reviewItems"></div>
+                        <div class="form-group">
+                            <label>Overall Rating</label>
+                            <div class="star-rating">
+                                <input type="radio" name="rating" value="1" id="star1" required><label for="star1" class="star-input" onclick="setRating(1)">★</label>
+                                <input type="radio" name="rating" value="2" id="star2"><label for="star2" class="star-input" onclick="setRating(2)">★</label>
+                                <input type="radio" name="rating" value="3" id="star3"><label for="star3" class="star-input" onclick="setRating(3)">★</label>
+                                <input type="radio" name="rating" value="4" id="star4"><label for="star4" class="star-input" onclick="setRating(4)">★</label>
+                                <input type="radio" name="rating" value="5" id="star5"><label for="star5" class="star-input" onclick="setRating(5)">★</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Comment (Optional)</label>
+                            <textarea class="form-control" id="reviewComment" rows="3" placeholder="Share your experience with this order..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Review</button>
+                    </form>
+                </div>
+            `;
+            document.body.appendChild(modal);
+
+            // Load order items for review
+            loadReviewItems(orderId);
+            modal.classList.add('active');
+        }
+
+        async function loadReviewItems(orderId) {
+            try {
+                const order = await apiRequest(`/orders/${orderId}`);
+                const container = document.getElementById('reviewItems');
+
+                container.innerHTML = '<h3>Rate each item:</h3>';
+
+                order.items.forEach(item => {
+                    const itemDiv = document.createElement('div');
+                    itemDiv.className = 'form-group';
+                    itemDiv.innerHTML = `
+                        <label>${item.crop_name} (${item.quantity}kg)</label>
+                        <div class="star-rating">
+                            <input type="radio" name="rating_${item.crop_id}" value="1" required><label for="star1_${item.crop_id}" class="star-input" onclick="setItemRating('${item.crop_id}', 1)">★</label>
+                            <input type="radio" name="rating_${item.crop_id}" value="2"><label for="star2_${item.crop_id}" class="star-input" onclick="setItemRating('${item.crop_id}', 2)">★</label>
+                            <input type="radio" name="rating_${item.crop_id}" value="3"><label for="star3_${item.crop_id}" class="star-input" onclick="setItemRating('${item.crop_id}', 3)">★</label>
+                            <input type="radio" name="rating_${item.crop_id}" value="4"><label for="star4_${item.crop_id}" class="star-input" onclick="setItemRating('${item.crop_id}', 4)">★</label>
+                            <input type="radio" name="rating_${item.crop_id}" value="5"><label for="star5_${item.crop_id}" class="star-input" onclick="setItemRating('${item.crop_id}', 5)">★</label>
+                        </div>
+                    `;
+                    container.appendChild(itemDiv);
+                });
+            } catch (error) {
+                console.error('Failed to load order items:', error);
+                alert('Failed to load review form');
+                closeReviewModal();
+            }
+        }
+
+        function setRating(rating) {
+            // Update star display
+            const stars = document.querySelectorAll('.star-rating .star-input');
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.add('active');
+                } else {
+                    star.classList.remove('active');
+                }
+            });
+        }
+
+        function setItemRating(cropId, rating) {
+            const stars = document.querySelectorAll(`input[name="rating_${cropId}"] + .star-input`);
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.add('active');
+                } else {
+                    star.classList.remove('active');
+                }
+            });
+        }
+
+        async function submitReview(event, orderId) {
+            event.preventDefault();
+
+            try {
+                const order = await apiRequest(`/orders/${orderId}`);
+                const comment = document.getElementById('reviewComment').value;
+                const overallRating = document.querySelector('input[name="rating"]:checked')?.value;
+
+                if (!overallRating) {
+                    alert('Please select an overall rating');
+                    return;
+                }
+
+                // Submit reviews for each item
+                const reviewPromises = order.items.map(async (item) => {
+                    const itemRating = document.querySelector(`input[name="rating_${item.crop_id}"]:checked`)?.value;
+
+                    if (!itemRating) {
+                        throw new Error(`Please rate ${item.crop_name}`);
+                    }
+
+                    return apiRequest('/reviews', {
+                        method: 'POST',
+                        body: JSON.stringify({
+                            crop_id: item.crop_id,
+                            rating: parseInt(itemRating),
+                            comment: comment // Same comment for all items in the order
+                        })
+                    });
+                });
+
+                await Promise.all(reviewPromises);
+
+                alert('Review submitted successfully!');
+                closeReviewModal();
+                displayOrderHistory(); // Refresh order history
+            } catch (error) {
+                alert('Failed to submit review: ' + error.message);
+            }
+        }
+
+        function closeReviewModal() {
+            const modal = document.getElementById('reviewModal');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        function loadBuyerProfile() {
+            document.getElementById('buyerName').value = currentUser.name;
+            document.getElementById('buyerDob').value = currentUser.dob ? new Date(currentUser.dob).toISOString().split('T')[0] : '';
+            document.getElementById('buyerMobile').value = currentUser.mobile;
+            document.getElementById('buyerEmail').value = currentUser.email;
+            document.getElementById('buyerAddress').value = currentUser.address || '';
+
+            document.getElementById('buyerProfilePercent').textContent = currentUser.profile_completion || 40;
+            document.getElementById('buyerProfileProgress').style.width = (currentUser.profile_completion || 40) + '%';
+        }
+
+        async function updateBuyerProfile(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('buyerName').value;
+            const dob = document.getElementById('buyerDob').value;
+            const mobile = document.getElementById('buyerMobile').value;
+            const address = document.getElementById('buyerAddress').value;
+
+            try {
+                const response = await apiRequest('/users/profile', {
+                    method: 'PUT',
+                    body: JSON.stringify({ name, dob, mobile, address })
+                });
+
+                currentUser = response.user;
+
+                // Calculate profile completion
+                let completion = 40; // Base for having account
+                if (currentUser.dob) completion += 15;
+                if (currentUser.mobile) completion += 15;
+                if (currentUser.address) completion += 30;
+                currentUser.profile_completion = completion;
+
+                document.getElementById('buyerProfilePercent').textContent = completion;
+                document.getElementById('buyerProfileProgress').style.width = completion + '%';
+
+                alert('Profile updated successfully!');
+            } catch (error) {
+                alert('Failed to update profile: ' + error.message);
+            }
+        }
+
+        // Translation dictionaries
+        const translations = {
+            en: {
+                // Navigation
+                navHome: 'Home',
+                navBrowse: 'Browse',
+                navCart: 'Cart',
+                navWishlist: 'Wishlist',
+                navCrops: 'My Crops',
+                navOrders: 'Orders',
+                navProfile: 'Profile',
+                navLogin: 'Login',
+                navSignup: 'Sign Up',
+                navLogout: 'Logout',
+                navUser: '', // Will be set dynamically
+
+                // Hero Section
+                heroTitle: 'Welcome to GREEN BRIDGE',
+                heroSubtitle: 'Connecting Farmers and Buyers for Fresh, Quality Produce',
+                heroBtnSignup: 'Sign Up',
+                heroBtnLogin: 'Login',
+
+                // Features
+                featuresTitle: 'Why Choose GREEN BRIDGE?',
+                feature1Title: 'Direct from Farm',
+                feature1Desc: 'Get fresh produce directly from farmers',
+                feature2Title: 'Best Prices',
+                feature2Desc: 'Fair prices for farmers and buyers',
+                feature3Title: 'Fast Delivery',
+                feature3Desc: 'Quick and reliable delivery service',
+
+                // Auth Forms
+                signupTitle: 'Create Account',
+                signupSuccess: 'Account created successfully!',
+                signupName: 'Full Name',
+                signupEmail: 'Email',
+                signupPassword: 'Password',
+                signupRole: 'I am a',
+                signupRoleFarmer: 'Farmer',
+                signupRoleBuyer: 'Buyer',
+                signupMobile: 'Mobile Number',
+                signupBtn: 'Sign Up',
+                signupLink: 'Already have an account? Login here',
+
+                loginTitle: 'Login',
+                loginEmail: 'Email',
+                loginPassword: 'Password',
+                loginBtn: 'Login',
+                loginLink: 'Don\'t have an account? Sign up here',
+                testAccounts: 'Test Accounts:',
+                testFarmer: 'Farmer: ravi@farmer.com / farmer123',
+                testBuyer: 'Buyer: priya@buyer.com / buyer123',
+
+                // Farmer Dashboard
+                farmerSidebarTitle: 'Farmer Dashboard',
+                farmerMenuAnalytics: 'Analytics',
+                farmerMenuCrops: 'My Crops',
+                farmerMenuOrders: 'Orders',
+                farmerMenuProfile: 'Profile',
+                farmerMenuWeather: 'Weather Forecast',
+                farmerAnalyticsTitle: 'Analytics Dashboard',
+                farmerCropsTitle: 'My Crops',
+                farmerOrdersTitle: 'Orders Received',
+                farmerProfileTitle: 'Profile Management',
+                farmerWeatherTitle: 'Weather Forecast',
+
+                // Buyer Dashboard
+                buyerSidebarTitle: 'Buyer Dashboard',
+                buyerMenuBrowse: 'Browse Crops',
+                buyerMenuCart: 'Shopping Cart',
+                buyerMenuWishlist: 'Wishlist',
+                buyerMenuOrders: 'Order History',
+                buyerMenuProfile: 'Profile',
+                buyerBrowseTitle: 'Browse Fresh Crops',
+                buyerCartTitle: 'Shopping Cart',
+                buyerWishlistTitle: 'My Wishlist',
+                buyerCheckoutTitle: 'Checkout',
+                buyerOrdersTitle: 'Order History',
+                buyerProfileTitle: 'Profile Management',
+                buyerWeatherTitle: 'Weather Forecast',
+                cartSummaryTitle: 'Cart Summary',
+                orderSummaryTitle: 'Order Summary',
+                deliveryAddressTitle: 'Delivery Address',
+                selectAddressLabel: 'Select Address',
+                paymentMethodLabel: 'Payment Method',
+                cropDetailName: 'Crop Details',
+                orderDetailTitle: 'Order Details'
+            },
+            kn: {
+                // Navigation
+                navHome: 'ಮುಖ್ಯ ಪುಟ',
+                navBrowse: 'ಬ್ರೌಸ್ ಮಾಡಿ',
+                navCart: 'ಕಾರ್ಟ್',
+                navWishlist: 'ವಿಷ್ಲಿಸ್ಟ್',
+                navCrops: 'ನನ್ನ ಬೆಳೆಗಳು',
+                navOrders: 'ಆದೇಶಗಳು',
+                navProfile: 'ಪ್ರೊಫೈಲ್',
+                navLogin: 'ಲಾಗಿನ್',
+                navSignup: 'ಸೈನ್ ಅಪ್',
+                navLogout: 'ಲಾಗೌಟ್',
+                navUser: '', // Will be set dynamically
+
+                // Hero Section
+                heroTitle: 'ಗ್ರೀನ್ ಬ್ರಿಡ್ಜ್‌ಗೆ ಸ್ವಾಗತ',
+                heroSubtitle: 'ರೈತರು ಮತ್ತು ಖರೀದಿದಾರರನ್ನು ತಾಜಾ, ಗುಣಮಟ್ಟದ ಉತ್ಪನ್ನಗಳಿಗಾಗಿ ಸಂಪರ್ಕಿಸುವುದು',
+                heroBtnSignup: 'ಸೈನ್ ಅಪ್',
+                heroBtnLogin: 'ಲಾಗಿನ್',
+
+                // Features
+                featuresTitle: 'ಗ್ರೀನ್ ಬ್ರಿಡ್ಜ್ ಅನ್ನು ಏಕೆ ಆಯ್ಕೆ ಮಾಡಬೇಕು?',
+                feature1Title: 'ನೇರವಾಗಿ ಫಾರ್ಮ್‌ನಿಂದ',
+                feature1Desc: 'ರೈತರಿಂದ ನೇರವಾಗಿ ತಾಜಾ ಉತ್ಪನ್ನಗಳನ್ನು ಪಡೆಯಿರಿ',
+                feature2Title: 'ಉತ್ತಮ ಬೆಲೆಗಳು',
+                feature2Desc: 'ರೈತರು ಮತ್ತು ಖರೀದಿದಾರರಿಗೆ ನ್ಯಾಯಯುತ ಬೆಲೆಗಳು',
+                feature3Title: 'ವೇಗದ ಡೆಲಿವರಿ',
+                feature3Desc: 'ವೇಗದ ಮತ್ತು ನಂಬಿಕಸ್ಥ ಡೆಲಿವರಿ ಸೇವೆ',
+
+                // Auth Forms
+                signupTitle: 'ಖಾತೆ ರಚಿಸಿ',
+                signupSuccess: 'ಖಾತೆ ಯಶಸ್ವಿಯಾಗಿ ರಚಿಸಲಾಗಿದೆ!',
+                signupName: 'ಪೂರ್ಣ ಹೆಸರು',
+                signupEmail: 'ಇಮೇಲ್',
+                signupPassword: 'ಪಾಸ್‌ವರ್ಡ್',
+                signupRole: 'ನಾನು ಒಬ್ಬ',
+                signupRoleFarmer: 'ರೈತ',
+                signupRoleBuyer: 'ಖರೀದಿದಾರ',
+                signupMobile: 'ಮೊಬೈಲ್ ಸಂಖ್ಯೆ',
+                signupBtn: 'ಸೈನ್ ಅಪ್',
+                signupLink: 'ಈಗಾಗಲೇ ಖಾತೆ ಇದೆಯೇ? ಇಲ್ಲಿ ಲಾಗಿನ್ ಮಾಡಿ',
+
+                loginTitle: 'ಲಾಗಿನ್',
+                loginEmail: 'ಇಮೇಲ್',
+                loginPassword: 'ಪಾಸ್‌ವರ್ಡ್',
+                loginBtn: 'ಲಾಗಿನ್',
+                loginLink: 'ಖಾತೆ ಇಲ್ಲವೇ? ಇಲ್ಲಿ ಸೈನ್ ಅಪ್ ಮಾಡಿ',
+                testAccounts: 'ಪರೀಕ್ಷಾ ಖಾತೆಗಳು:',
+                testFarmer: 'ರೈತ: ravi@farmer.com / farmer123',
+                testBuyer: 'ಖರೀದಿದಾರ: priya@buyer.com / buyer123',
+
+                // Farmer Dashboard
+                farmerSidebarTitle: 'ರೈತ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್',
+                farmerMenuAnalytics: 'ವಿಶ್ಲೇಷಣೆ',
+                farmerMenuCrops: 'ನನ್ನ ಬೆಳೆಗಳು',
+                farmerMenuOrders: 'ಆದೇಶಗಳು',
+                farmerMenuProfile: 'ಪ್ರೊಫೈಲ್',
+                farmerMenuWeather: 'ಹವಾಮಾನ ಮುನ್ಸೂಚನೆ',
+                farmerAnalyticsTitle: 'ವಿಶ್ಲೇಷಣೆ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್',
+                farmerCropsTitle: 'ನನ್ನ ಬೆಳೆಗಳು',
+                farmerOrdersTitle: 'ಸ್ವೀಕರಿಸಿದ ಆದೇಶಗಳು',
+                farmerProfileTitle: 'ಪ್ರೊಫೈಲ್ ನಿರ್ವಹಣೆ',
+                farmerWeatherTitle: 'ಹವಾಮಾನ ಮುನ್ಸೂಚನೆ',
+
+                // Buyer Dashboard
+                buyerSidebarTitle: 'ಖರೀದಿದಾರ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್',
+                buyerMenuBrowse: 'ಬೆಳೆಗಳನ್ನು ಬ್ರೌಸ್ ಮಾಡಿ',
+                buyerMenuCart: 'ಶಾಪಿಂಗ್ ಕಾರ್ಟ್',
+                buyerMenuWishlist: 'ವಿಷ್ಲಿಸ್ಟ್',
+                buyerMenuOrders: 'ಆದೇಶ ಇತಿಹಾಸ',
+                buyerMenuProfile: 'ಪ್ರೊಫೈಲ್',
+                buyerBrowseTitle: 'ತಾಜಾ ಬೆಳೆಗಳನ್ನು ಬ್ರೌಸ್ ಮಾಡಿ',
+                buyerCartTitle: 'ಶಾಪಿಂಗ್ ಕಾರ್ಟ್',
+                buyerWishlistTitle: 'ನನ್ನ ವಿಷ್ಲಿಸ್ಟ್',
+                buyerCheckoutTitle: 'ಚೆಕ್‌ಔಟ್',
+                buyerOrdersTitle: 'ಆದೇಶ ಇತಿಹಾಸ',
+                buyerProfileTitle: 'ಪ್ರೊಫೈಲ್ ನಿರ್ವಹಣೆ',
+                buyerWeatherTitle: 'ಹವಾಮಾನ ಮುನ್ಸೂಚನೆ',
+                cartSummaryTitle: 'ಕಾರ್ಟ್ ಸಾರಾಂಶ',
+                orderSummaryTitle: 'ಆದೇಶ ಸಾರಾಂಶ',
+                deliveryAddressTitle: 'ಡೆಲಿವರಿ ವಿಳಾಸ',
+                selectAddressLabel: 'ವಿಳಾಸವನ್ನು ಆಯ್ಕೆ ಮಾಡಿ',
+                paymentMethodLabel: 'ಪಾವತಿ ವಿಧಾನ',
+                cropDetailName: 'ಬೆಳೆ ವಿವರಗಳು',
+                orderDetailTitle: 'ಆದೇಶ ವಿವರಗಳು'
+            }
+        };
+
+        // Language Toggle
+        function toggleLanguage() {
+            currentLanguage = currentLanguage === 'en' ? 'kn' : 'en';
+            const langBtn = document.getElementById('langBtn');
+            langBtn.textContent = currentLanguage === 'en' ? 'ಕನ್ನಡ' : 'English';
+
+            // Update all translatable elements
+            const translatableElements = [
+                'heroTitle', 'heroSubtitle', 'featuresTitle',
+                'feature1Title', 'feature1Desc', 'feature2Title', 'feature2Desc', 'feature3Title', 'feature3Desc',
+                'signupTitle', 'signupNameLabel', 'signupEmailLabel', 'signupPasswordLabel', 'signupRoleLabel', 'signupMobileLabel', 'signupBtn', 'signupLink',
+                'loginTitle', 'loginEmailLabel', 'loginPasswordLabel', 'loginBtn', 'loginLink', 'testAccounts',
+                // Farmer Dashboard
+                'farmerSidebarTitle', 'farmerMenuAnalytics', 'farmerMenuCrops', 'farmerMenuOrders', 'farmerMenuProfile', 'farmerMenuWeather',
+                'farmerAnalyticsTitle', 'farmerCropsTitle', 'farmerOrdersTitle', 'farmerProfileTitle', 'farmerWeatherTitle',
+                // Buyer Dashboard
+                'buyerSidebarTitle', 'buyerMenuBrowse', 'buyerMenuCart', 'buyerMenuWishlist', 'buyerMenuOrders', 'buyerMenuProfile',
+                'buyerBrowseTitle', 'buyerCartTitle', 'buyerWishlistTitle', 'buyerCheckoutTitle', 'buyerOrdersTitle', 'buyerProfileTitle',
+                'cartSummaryTitle', 'orderSummaryTitle', 'deliveryAddressTitle', 'selectAddressLabel', 'paymentMethodLabel',
+                'cropDetailName', 'orderDetailTitle'
+            ];
+
+            translatableElements.forEach(id => {
+                const element = document.getElementById(id);
+                if (element && translations[currentLanguage][id]) {
+                    element.textContent = translations[currentLanguage][id];
+                }
+            });
+        }
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            document.getElementById('navbarMenu').classList.toggle('active');
+        }
+
+
+
+        // Initialize navigation on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateNavigation();
+
+            console.log('Page loaded.');
+            console.log('savedPage from localStorage:', localStorage.getItem('currentPage'));
+
+            // Navigate to saved page or home
+            const savedPage = localStorage.getItem('currentPage');
+            if (savedPage) {
+                navigateTo(savedPage);
+            } else {
+                navigateTo('home'); // Default to home if no saved page
+            }
+        });
+
+    </script>
+</body>
+</html>
