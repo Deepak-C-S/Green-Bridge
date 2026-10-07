@@ -6,6 +6,9 @@ const socketIo = require('socket.io');
 const path = require('path');
 require('dotenv').config();
 
+const dns = require('dns');
+dns.setServers(['8.8.8.8', '1.1.1.1']);
+
 const app = express();
 const server = http.createServer(app);
 const io = socketIo(server, {
@@ -21,10 +24,12 @@ app.use(express.json());
 app.use(express.static('.')); // Serve static files (HTML, CSS, JS)
 
 // MongoDB Connection
-mongoose.connect(process.env.MONGODB_URI || 'mongodb+srv://deepakgalaxy13_db_user:RMy41eaK8yySsfyE@greenbridge012.igz53fj.mongodb.net/?retryWrites=true&w=majority&appName=greenbridge012', {
+mongoose.connect(process.env.MONGODB_URI, {
   useNewUrlParser: true,
   useUnifiedTopology: true,
 })
+.then(() => console.log('MongoDB connected'))
+.catch(err => console.error('MongoDB connection error:', err))
 .then(() => console.log('MongoDB connected'))
 .catch(err => console.error('MongoDB connection error:', err));
 
